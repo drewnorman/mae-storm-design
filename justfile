@@ -11,7 +11,7 @@ bootstrap:
   corepack yarn install --immutable
   corepack yarn build
 
-# Start WordPress and install the site on first use.
+# Start WordPress and follow its logs until Ctrl+C.
 dev-up:
   @local/up.sh
 

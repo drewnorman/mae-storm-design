@@ -1,0 +1,59 @@
+services:
+  db:
+    image: docker.io/library/mariadb:11.4.8@sha256:bc474f00629f0123c10f9e1bca193a45d18af15a274cf0656acda64f1086c3b6
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: local-root
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  wordpress:
+    image: docker.io/library/wordpress:7.0.2-php8.3-apache@sha256:9fac4d47b61186131ffefb5d966f0045d0eea94bfd7bd40cafae29b78a709d1b
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DEBUG: "1"
+      MAE_STORM_DESIGN_DEV_URL: "http://${MAE_STORM_DESIGN_DEV_HOST:-wordpress.mae-storm-design.localhost}"
+      MAE_STORM_DESIGN_DEV_SITE_TITLE: "${MAE_STORM_DESIGN_DEV_SITE_TITLE:-Mae Storm Design (Local)}"
+      MAE_STORM_DESIGN_DEV_ADMIN_USER: "${MAE_STORM_DESIGN_DEV_ADMIN_USER:-localadmin}"
+      MAE_STORM_DESIGN_DEV_ADMIN_PASSWORD: "${MAE_STORM_DESIGN_DEV_ADMIN_PASSWORD:-password}"
+      MAE_STORM_DESIGN_DEV_ADMIN_EMAIL: "${MAE_STORM_DESIGN_DEV_ADMIN_EMAIL:-admin@mae-storm-design.localhost}"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('WP_HOME', getenv('MAE_STORM_DESIGN_DEV_URL'));
+        define('WP_SITEURL', WP_HOME);
+    volumes:
+      - wordpress-data:/var/www/html
+      - ../vendor:/var/www/html/wp-content/vendor:ro,z
+      - ../plugins/mae-storm-design:/var/www/html/wp-content/plugins/mae-storm-design:ro,z
+      - ../themes/mae-storm-design:/var/www/html/wp-content/themes/mae-storm-design:ro,z
+    networks:
+      - default
+      - local-proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=local-proxy
+      - "traefik.http.routers.${MAE_STORM_DESIGN_DEV_PROJECT:-mae-storm-design-dev}-wordpress.entrypoints=web"
+      - "traefik.http.routers.${MAE_STORM_DESIGN_DEV_PROJECT:-mae-storm-design-dev}-wordpress.rule=Host(`${MAE_STORM_DESIGN_DEV_HOST:-wordpress.mae-storm-design.localhost}`)"
+      - "traefik.http.services.${MAE_STORM_DESIGN_DEV_PROJECT:-mae-storm-design-dev}-wordpress.loadbalancer.server.port=80"
+
+networks:
+  default: {}
+  local-proxy:
+    external: true
+
+volumes:
+  db-data:
+  wordpress-data:
