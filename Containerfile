@@ -19,11 +19,17 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
+FROM ${WORDPRESS_IMAGE} AS wordpress-plugins
+ADD --checksum=sha256:1c40062413b33f0a6c4d4eb7ca6f14e643f60512976544b576b490950eee933c https://downloads.wordpress.org/plugin/forminator.1.58.6.zip /tmp/forminator.zip
+ADD --checksum=sha256:1f1af9d3dff70288b37e6edc04e27cff4979b258f62960c0b91c092614bf2301 https://downloads.wordpress.org/plugin/wordpress-seo.28.9.zip /tmp/wordpress-seo.zip
+RUN php -r 'foreach (array_slice($argv, 1) as $file) { $zip = new ZipArchive(); if ($zip->open($file) !== true || !$zip->extractTo("/plugins")) exit(1); $zip->close(); }' /tmp/forminator.zip /tmp/wordpress-seo.zip
+
 FROM ${WORDPRESS_IMAGE}
 ARG APP_REVISION
 LABEL org.opencontainers.image.revision="${APP_REVISION}"
 ADD --chmod=0755 --checksum=sha256:ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar /usr/local/bin/wp
 COPY --from=dependencies /app/vendor /usr/src/wordpress/wp-content/vendor
+COPY --from=wordpress-plugins /plugins/ /usr/src/wordpress/wp-content/plugins/
 COPY --from=assets /app/plugins/mae-storm-design/build/ /usr/src/wordpress/wp-content/plugins/mae-storm-design/build/
 COPY plugins/mae-storm-design/ /usr/src/wordpress/wp-content/plugins/mae-storm-design/
 COPY themes/mae-storm-design/ /usr/src/wordpress/wp-content/themes/mae-storm-design/

@@ -30,14 +30,21 @@ services:
       MAE_STORM_DESIGN_DEV_ADMIN_USER: "${MAE_STORM_DESIGN_DEV_ADMIN_USER:-localadmin}"
       MAE_STORM_DESIGN_DEV_ADMIN_PASSWORD: "${MAE_STORM_DESIGN_DEV_ADMIN_PASSWORD:-password}"
       MAE_STORM_DESIGN_DEV_ADMIN_EMAIL: "${MAE_STORM_DESIGN_DEV_ADMIN_EMAIL:-admin@mae-storm-design.localhost}"
+      MAE_STORM_DESIGN_MAILGUN_REGION: "${MAE_STORM_DESIGN_MAILGUN_REGION:-}"
+      MAE_STORM_DESIGN_MAILGUN_USER: "${MAE_STORM_DESIGN_MAILGUN_USER:-}"
+      MAE_STORM_DESIGN_MAILGUN_PASSWORD: "${MAE_STORM_DESIGN_MAILGUN_PASSWORD:-}"
       WORDPRESS_CONFIG_EXTRA: |
         define('WP_ENVIRONMENT_TYPE', 'local');
         define('WP_HOME', getenv('MAE_STORM_DESIGN_DEV_URL'));
         define('WP_SITEURL', WP_HOME);
     volumes:
       - wordpress-data:/var/www/html
+      - ../scripts/release/wordpress.htaccess:/var/www/html/.htaccess:ro,z
       - ../vendor:/var/www/html/wp-content/vendor:ro,z
       - ../plugins/mae-storm-design:/var/www/html/wp-content/plugins/mae-storm-design:ro,z
+      - ../dist/local-runtime/forminator:/var/www/html/wp-content/plugins/forminator:ro,z
+      - ../dist/local-runtime/wordpress-seo:/var/www/html/wp-content/plugins/wordpress-seo:ro,z
+      - ../dist/local-runtime/wp:/usr/local/bin/wp:ro,z
       - ../themes/mae-storm-design:/var/www/html/wp-content/themes/mae-storm-design:ro,z
     networks:
       - default

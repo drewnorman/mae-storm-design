@@ -131,6 +131,13 @@ check_origin() {
         "$@" "https://$host$path"
 }
 
+check_http_redirect() {
+    local host="$1" path="$2"
+    "$DRILL_CURL" --fail --silent --show-error --max-time 4 --noproxy '*' \
+        --connect-to "$host:80:127.0.0.1:$DRILL_HTTP_PORT" \
+        --output /dev/null --write-out '%{http_code} %{redirect_url}' "http://$host$path"
+}
+
 while_peer_serves() {
     local host="$1" child http_status count=0 failed=0 status=0
     shift
@@ -328,17 +335,26 @@ check_origin maestormdesign.com / >"$DRILL_TMP/design-page"
 grep -Fq 'Mae Storm Design' "$DRILL_TMP/design-page"
 check_origin eats.maestorm.com /wp-login.php >/dev/null
 query='ref=one%2Ftwo&ref=three'
-for alias in maestorm.design www.maestormdesign.com www.maestorm.design; do
+for alias in maestorm.design www.maestorm.design www.maestormdesign.com; do
     result="$(check_origin "$alias" '/wp-login.php?drill=1' --output /dev/null --write-out '%{http_code} %{redirect_url}')"
     test "$result" = '301 https://maestormdesign.com/wp-login.php?drill=1'
 done
-for host in maestorm.design maestormdesign.com www.maestormdesign.com www.maestorm.design; do
+for host in maestorm.design maestormdesign.com www.maestorm.design www.maestormdesign.com; do
     result="$(check_origin "$host" "/home?$query" --output /dev/null --write-out '%{http_code} %{redirect_url}')"
     test "$result" = "301 https://maestormdesign.com/?$query"
+    test "$(check_http_redirect "$host" "/home?$query")" = "$result"
     result="$(check_origin "$host" /home --output /dev/null --write-out '%{http_code} %{redirect_url}')"
     test "$result" = '301 https://maestormdesign.com/'
-    result="$(check_origin "$host" "/sitemap.xml?$query" --output /dev/null --write-out '%{http_code} %{redirect_url}')"
-    test "$result" = "301 https://maestormdesign.com/wp-sitemap.xml?$query"
+    for path in /sitemap.xml /wp-sitemap.xml; do
+        result="$(check_origin "$host" "$path?$query" --output /dev/null --write-out '%{http_code} %{redirect_url}')"
+        test "$result" = "301 https://maestormdesign.com/sitemap_index.xml?$query"
+        test "$(check_http_redirect "$host" "$path?$query")" = "$result"
+    done
+    for path in presentations blog-headers hand-lettering motion-graphics live-events email print websites social-media; do
+        result="$(check_origin "$host" "/home/$path?$query" --output /dev/null --write-out '%{http_code} %{redirect_url}')"
+        test "$result" = "301 https://maestormdesign.com/case-studies/?$query"
+        test "$(check_http_redirect "$host" "/home/$path?$query")" = "$result"
+    done
 done
 
 sha256sum "$DRILL_CA" >"$DRILL_TMP/ca.sha256"

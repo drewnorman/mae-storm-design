@@ -20,6 +20,13 @@ salts = ("AUTH_KEY", "SECURE_AUTH_KEY", "LOGGED_IN_KEY", "NONCE_KEY",
          "AUTH_SALT", "SECURE_AUTH_SALT", "LOGGED_IN_SALT", "NONCE_SALT")
 patterns = {key: r"[a-zA-Z0-9_-]{24,128}" for key in passwords + salts}
 patterns.update(admin_user=r"[a-zA-Z0-9_.-]{1,60}", admin_email=r"[a-zA-Z0-9_.+%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
+mailgun = {
+    "mailgun_region": r"(us|eu)",
+    "mailgun_user": r"[!#-\x26(-\x5b\x5d-~]{1,256}",
+    "mailgun_password": r"[!#-\x26(-\x5b\x5d-~]{1,256}",
+}
+if isinstance(values, dict) and set(values) & set(mailgun):
+    patterns.update(mailgun)
 if not isinstance(values, dict) or set(values) != set(patterns):
     sys.exit("Unexpected keys in Design secret.")
 for key, pattern in patterns.items():
@@ -40,6 +47,7 @@ files = {
         "MAE_STORM_DESIGN_SITE_URL": "https://maestormdesign.com",
         **{"MAE_STORM_DESIGN_" + key.upper(): values[key] for key in ("admin_user", "admin_email", "admin_password")},
         **{"WORDPRESS_" + key: values[key] for key in salts},
+        **{"MAE_STORM_DESIGN_" + key.upper(): values[key] for key in mailgun if key in values},
     },
 }
 with tempfile.TemporaryDirectory(dir=directory) as staging:

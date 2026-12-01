@@ -9,31 +9,47 @@ shared Recipes VM, with Eats at `127.0.0.1:8080` and Design at
 ## Legacy URL inventory
 
 The [Squarespace sitemap](https://www.maestormdesign.com/sitemap.xml) and live
-responses on November 30, 2026 identify these paths. Keep the ten landing and
-portfolio destinations accounted for when the Figma routes are approved.
+responses on November 30, 2026 identify these paths.
 
 | Current path | Cutover destination |
 | --- | --- |
 | `/` | `/` |
 | `/home`, `/home/` | `/`, the current canonical path |
-| `/home/presentations` | Preserve or map to the approved replacement |
-| `/home/blog-headers` | Preserve or map to the approved replacement |
-| `/home/hand-lettering` | Preserve or map to the approved replacement |
-| `/home/motion-graphics` | Preserve or map to the approved replacement |
-| `/home/live-events` | Preserve or map to the approved replacement |
-| `/home/email` | Preserve or map to the approved replacement |
-| `/home/print` | Preserve or map to the approved replacement |
-| `/home/websites` | Preserve or map to the approved replacement |
-| `/home/social-media` | Preserve or map to the approved replacement |
-| `/sitemap.xml` | `/wp-sitemap.xml` |
+| `/home/presentations` | `/case-studies/` |
+| `/home/blog-headers` | `/case-studies/` |
+| `/home/hand-lettering` | `/case-studies/` |
+| `/home/motion-graphics` | `/case-studies/` |
+| `/home/live-events` | `/case-studies/` |
+| `/home/email` | `/case-studies/` |
+| `/home/print` | `/case-studies/` |
+| `/home/websites` | `/case-studies/` |
+| `/home/social-media` | `/case-studies/` |
+| `/sitemap.xml`, `/wp-sitemap.xml` | `/sitemap_index.xml` |
 | `/robots.txt` | `/robots.txt` |
 
-The [Design Caddy snippet](../deploy/caddy/mae-storm-design.caddy) maps the
-known home and sitemap changes and preserves the whole request URI for other
-alias requests. Add approved destination mappings to its shared redirect
-snippet. Before launch, verify each legacy destination returns its intended
-content and that changed URLs preserve encoded queries, including repeated
-parameters. The portfolio destination list is pending Figma Editor access.
+The [Design Caddy snippet](../deploy/caddy/mae-storm-design.caddy) applies
+these 301s on the canonical host and its aliases. Verify every mapped URL
+with encoded and repeated query parameters and check the published case study
+URLs in Yoast’s `/mae_case_study-sitemap.xml`.
+
+## Mailgun and DNS ownership
+
+Confirm where the two Design zones are managed before making changes. The
+Squarespace website records below do not establish who the registrar is.
+Leave `maestorm.com` at Porkbun and the Eats service unchanged.
+
+Verify a dedicated sending subdomain such as `mg.maestormdesign.com` in
+Mailgun using its supplied SPF and DKIM records. Check DMARC alignment
+for the send-only address `info@maestormdesign.com`. Leave the root MX
+records alone. No inbound routes or mailbox are needed for this address.
+Use a monitored inbox for the WordPress administration email. Replies to
+inquiry notifications go to the submitter.
+Create domain SMTP credentials in the selected region. See
+[Mailgun SMTP setup](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/send-smtp).
+Keep newsletter delivery outside WordPress. Forminator stores signups and
+inquiries under **Submissions** even when delivery fails. Check there
+regularly, especially after a free plan limit or a failed notification.
+Password resets also depend on the same quota. There is no local mail fallback.
 
 ## DNS snapshot
 
@@ -75,7 +91,11 @@ adapter for host systemd commands.
 
 ## First live activation
 
-1. Confirm the approved portfolio routes, launch content and redirect table.
+1. Confirm the approved privacy copy, licensed Gotham Book webfont,
+   remaining social profile URLs, and real inquiry inbox. Setup supplies Instagram
+   and LinkedIn. The Helpline palette includes its lettering in the artwork.
+   Review the populated pages and artwork against the Figma frames at the specified
+   widths before selecting the release.
    Use the tag workflow's `IMAGE_DIGEST` and `GIT_SHA` output to select the
    verified release. Make the package pullable on the VM using the operator's
    approved registry access. Keep digest+SHA for the Design rollback target.
@@ -92,7 +112,12 @@ adapter for host systemd commands.
    `db_password`, `db_root_password`, `admin_password`, `admin_user`,
    `admin_email`, and the eight WordPress keys `AUTH_KEY`, `SECURE_AUTH_KEY`,
    `LOGGED_IN_KEY`, `NONCE_KEY`, `AUTH_SALT`, `SECURE_AUTH_SALT`,
-   `LOGGED_IN_SALT`, `NONCE_SALT`. Generate each password and salt separately
+   `LOGGED_IN_SALT`, `NONCE_SALT`, with the optional group `mailgun_region`
+   (`us` or `eu`), `mailgun_user`, and `mailgun_password`. Supply all three
+   to enable authenticated STARTTLS on port 587. Without them mail is disabled.
+   Rehydrate the secret and recreate the WordPress container after changes.
+   Set the WordPress site email address to the intended inquiry inbox.
+   Generate each WordPress password and salt separately
    with URL-safe random characters. Save the initial login in the team
    password store and use the operator account to add the payload without
    printing it or putting it in shell history. Subsequent changes to the
@@ -113,7 +138,42 @@ adapter for host systemd commands.
      http://127.0.0.1:8081/wp-login.php
    ```
 
-5. Start the first Design backup with
+5. For a fresh installation, seed the page layouts after the first deploy. Copy the approved
+   privacy text into the running container before running the setup command. Run
+   WP-CLI as `www-data` so WordPress can write to the Media Library.
+
+   ```sh
+   sudo podman cp approved-privacy.blocks mae-storm-design:/tmp/approved-privacy.blocks
+   sudo podman exec --user www-data mae-storm-design wp mae setup \
+     --privacy=/tmp/approved-privacy.blocks
+   ```
+
+   Populate artwork from the approved CMS data. Database and uploads belong to
+   the same content snapshot. For a fresh database, import the artwork into the
+   Media Library and assign the images in Site Identity, Social profiles, the
+   Media and Palette Comparison blocks, and the case hero and featured image
+   fields. Run `wp mae media optimize` after import. Check the rendered pages
+   while signed out. A code deploy alone does not populate images.
+
+   When promoting a populated local snapshot, restore it to an isolated
+   database and uploads directory first. In that copy, review a serialized-safe
+   WP-CLI URL search-replace with `--dry-run --skip-columns=guid` before
+   switching local URLs to the canonical HTTPS origin. Set the public site
+   title and email, provision the production administrator, and retire local
+   development logins. The initializer preserves users in an existing database.
+   Run `wp mae setup` to fill missing settings. Verify the WordPress
+   administration email as the inquiry destination and test password reset
+   and a real inquiry with the submitter as Reply-To after Mailgun activation.
+   Check stored signups and inquiries, canonical URLs, social previews, the
+   published privacy page and the designed 404 response. Verify the four
+   portfolio links and sitemap entries in order on the index (Gala, Helpline,
+   Conference, Lil’s Legacy). On previously seeded sites, publish Lil’s Legacy
+   and append its card if absent. Enable carousel navigation on the final
+   two-image Helpline and Conference layouts. In the Helpline Palette
+   Comparison block, select the imported Original and New palette images.
+   Setup preserves editor changes.
+
+   Start the first Design backup with
    `sudo systemctl start --no-block mae-storm-design-backup.service`. Check both origins
    during the backup and under concurrent requests. On the VM, use a small
    parallel load that exercises both homepages and static assets. For example:
@@ -168,7 +228,7 @@ adapter for host systemd commands.
      curl -fsS -D - -o /dev/null "http://$host/home?ref=one%2Ftwo&ref=three"
      curl -fsSL -o /dev/null "https://$host/"
    done
-   curl -fsS https://maestormdesign.com/wp-sitemap.xml -o /dev/null
+   curl -fsS https://maestormdesign.com/sitemap_index.xml -o /dev/null
    curl -fsS https://eats.maestorm.com/ -o /dev/null
    ```
 
@@ -176,7 +236,7 @@ adapter for host systemd commands.
    `/home` should go to `/?ref=one%2Ftwo&ref=three`, and other alias
    requests should carry their existing paths unless covered by an approved
    mapping. Canonical HTTP should upgrade to HTTPS. Check all approved legacy
-   paths, both bundles, editor login and a media upload before enabling
+   paths, frontend and editor assets, editor login and a media upload before enabling
    Design's alert policies.
 
 ## Roll back Design

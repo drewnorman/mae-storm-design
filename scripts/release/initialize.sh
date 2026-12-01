@@ -2,7 +2,10 @@
 set -euo pipefail
 
 site_url="${MAE_STORM_DESIGN_SITE_URL:?site URL is required}"
-wp=(wp --allow-root --path=/var/www/html --url="$site_url")
+wp=(wp --path=/var/www/html --url="$site_url")
+if (( EUID == 0 )); then
+    wp=(runuser -u www-data -- "${wp[@]}")
+fi
 if ! "${wp[@]}" core is-installed; then
     # WP-CLI echoes prompt input. Suppress it and keep the password off the
     # process command line by supplying only that option over stdin.
@@ -19,7 +22,9 @@ fi
 "${wp[@]}" core update-db
 "${wp[@]}" option update home "$site_url"
 "${wp[@]}" option update siteurl "$site_url"
-"${wp[@]}" plugin is-active mae-storm-design || "${wp[@]}" plugin activate mae-storm-design
+for plugin in mae-storm-design forminator wordpress-seo; do
+    "${wp[@]}" plugin is-active "$plugin" || "${wp[@]}" plugin activate "$plugin"
+done
 "${wp[@]}" theme is-active mae-storm-design || "${wp[@]}" theme activate mae-storm-design
 "${wp[@]}" rewrite structure '/%postname%/'
 "${wp[@]}" eval 'exit(class_exists(Timber\Timber::class) ? 0 : 1);'

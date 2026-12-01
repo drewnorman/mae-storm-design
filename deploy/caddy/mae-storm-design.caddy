@@ -1,10 +1,12 @@
-# Match only the legacy home URL. Add reviewed case-study mappings before launch.
 (mae_storm_design_legacy) {
     @legacyHome path /home /home/
     redir @legacyHome https://maestormdesign.com/{http.request.orig_uri.prefixed_query} 301
 
-    @legacySitemap path /sitemap.xml
-    redir @legacySitemap https://maestormdesign.com/wp-sitemap.xml{http.request.orig_uri.prefixed_query} 301
+    @legacyPortfolio path /home/presentations /home/blog-headers /home/hand-lettering /home/motion-graphics /home/live-events /home/email /home/print /home/websites /home/social-media
+    redir @legacyPortfolio https://maestormdesign.com/case-studies/{http.request.orig_uri.prefixed_query} 301
+
+    @legacySitemap path /sitemap.xml /wp-sitemap.xml
+    redir @legacySitemap https://maestormdesign.com/sitemap_index.xml{http.request.orig_uri.prefixed_query} 301
 }
 
 maestormdesign.com {
@@ -15,6 +17,11 @@ maestormdesign.com {
 maestorm.design, www.maestormdesign.com, www.maestorm.design {
     import mae_storm_design_legacy
     redir https://maestormdesign.com{uri} 301
+}
+
+http://maestormdesign.com {
+    import mae_storm_design_legacy
+    redir https://maestormdesign.com{uri} 308
 }
 
 http://maestorm.design, http://www.maestormdesign.com, http://www.maestorm.design {

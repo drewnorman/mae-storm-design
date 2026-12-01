@@ -5,11 +5,12 @@ export COREPACK_ENABLE_DOWNLOAD_PROMPT := "0"
 default:
   @just --list
 
-# Install locked dependencies and compile the theme bundles.
+# Install locked dependencies and compile the theme and editor bundles.
 bootstrap:
   composer install --no-interaction --prefer-dist
   corepack yarn install --immutable
   corepack yarn build
+  local/prepare-runtime.sh
 
 # Start WordPress and follow its logs until Ctrl+C.
 dev-up:

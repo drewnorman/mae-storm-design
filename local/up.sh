@@ -10,6 +10,8 @@ fi
 
 for artifact in \
   vendor/autoload.php \
+  plugins/mae-storm-design/build/index.js \
+  plugins/mae-storm-design/build/index.asset.php \
   themes/mae-storm-design/assets/dist/app.css \
   themes/mae-storm-design/assets/dist/app.js; do
   if [[ ! -s "$artifact" ]]; then
@@ -30,6 +32,7 @@ if ! podman network exists local-proxy; then
   exit 1
 fi
 
+local/prepare-runtime.sh
 local/compose.sh up -d
 if [[ "${1:-}" != --detach ]]; then
   trap 'local/compose.sh stop wordpress && local/compose.sh stop db' EXIT
@@ -39,7 +42,10 @@ fi
 
 for ((attempt = 1; attempt <= 60; attempt++)); do
   if curl --fail --silent --noproxy '*' --resolve "$host:80:127.0.0.1" --max-time 3 "$url/wp-login.php" >/dev/null; then
-    local/compose.sh exec -T wordpress php /dev/stdin < local/setup-wordpress.php
+    local/compose.sh exec -T wordpress install -d -o www-data -g www-data /var/www/html/wp-content/uploads
+    local/compose.sh exec -T -u www-data wordpress php /dev/stdin < local/setup-wordpress.php
+    local/compose.sh exec -T -u www-data wordpress wp plugin activate mae-storm-design forminator wordpress-seo --quiet
+    local/compose.sh exec -T -u www-data wordpress wp rewrite structure '/%postname%/' --quiet
     echo "WordPress is running at $url/"
     if [[ "${1:-}" != --detach ]]; then
       echo 'Press Ctrl+C to stop WordPress and MariaDB.'
