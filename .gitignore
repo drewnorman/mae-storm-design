@@ -26,3 +26,4 @@
 **/*.webp
 **/*.avif
 **/*.ico
+!/themes/mae-storm-design/assets/social.jpg

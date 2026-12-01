@@ -48,6 +48,7 @@ final class Setup implements Feature
         add_option('mae_design_404_page', $pages['404'], '', false);
       }
       $this->menus($pages);
+      Seo::seed();
       foreach ([
         'instagram' => 'https://www.instagram.com/maestormdesign/',
         'linkedin' => 'https://www.linkedin.com/in/maestormdesign/',
