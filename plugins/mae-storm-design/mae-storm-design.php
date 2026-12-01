@@ -13,3 +13,10 @@ declare(strict_types=1);
 if (!defined('ABSPATH')) {
   exit;
 }
+
+require_once __DIR__ . '/features/Feature.php';
+foreach (['Admin'] as $name) {
+  require_once __DIR__ . '/features/' . $name . '.php';
+  $feature = 'MaeStormDesign\\' . $name;
+  (new $feature())->register_hooks();
+}
