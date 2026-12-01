@@ -26,5 +26,6 @@ register_activation_hook(__FILE__, static function (): void {
 });
 
 require_once __DIR__ . '/setup/Forms.php';
+require_once __DIR__ . '/setup/CaseStudyLayouts.php';
 require_once __DIR__ . '/setup/Setup.php';
 (new \MaeStormDesign\Setup())->register_hooks();

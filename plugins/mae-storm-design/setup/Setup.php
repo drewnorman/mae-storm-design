@@ -10,6 +10,7 @@ final class Setup implements Feature
   {
     if (defined('WP_CLI') && WP_CLI) {
       \WP_CLI::add_command('mae setup', [$this, 'run']);
+      \WP_CLI::add_command('mae upgrade-case-layouts', [CaseStudyLayouts::class, 'run']);
     }
   }
 
