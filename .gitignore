@@ -1,0 +1,11 @@
+/.direnv/
+/.env
+/.env.*
+!/.env.example
+/node_modules/
+/vendor/
+/.yarn/*
+/themes/mae-storm-design/assets/dist/
+.terraform/
+*.tfstate
+*.tfstate.*
