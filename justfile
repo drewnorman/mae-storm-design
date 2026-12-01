@@ -26,3 +26,8 @@ dev-logs:
 # Exercise WordPress and both bundles in a disposable stack.
 test-local:
   @local/smoke.sh
+
+# Check the authored styles, scripts, templates, and PHP.
+lint:
+  corepack yarn lint
+  composer lint

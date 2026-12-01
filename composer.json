@@ -1,0 +1,28 @@
+{
+  "name": "mae-storm/design",
+  "description": "WordPress website for Mae Storm Design.",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.3",
+    "timber/timber": "^2.0"
+  },
+  "config": {
+    "platform": {
+      "php": "8.3.0"
+    },
+    "sort-packages": true
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.95",
+    "vincentlanglet/twig-cs-fixer": "^4.0"
+  },
+  "scripts": {
+    "lint:php": "php-cs-fixer check --diff --using-cache=no --sequential",
+    "lint:twig": "twig-cs-fixer lint --no-cache",
+    "lint": [
+      "@lint:php",
+      "@lint:twig"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.site-header,
+main {
+  max-width: 72ch;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.skip-link:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+}

@@ -9,3 +9,14 @@
 .terraform/
 *.tfstate
 *.tfstate.*
+
+# Artwork is stored with WordPress content.
+**/uploads/
+**/*.svg
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.webp
+**/*.avif
+**/*.ico

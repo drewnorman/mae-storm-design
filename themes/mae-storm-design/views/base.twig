@@ -1,0 +1,19 @@
+<!doctype html>
+<html {{ function('language_attributes') }}>
+<head>
+  <meta charset="{{ site.charset|e }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ function('wp_head') }}
+</head>
+<body class="{{ body_class|e }}">
+  {{ function('wp_body_open') }}
+  <a class="skip-link" href="#content">{{ __('Skip to content', 'mae-storm-design')|e }}</a>
+  <header class="site-header">
+    <a href="{{ site.url|e }}">{{ site.name|e }}</a>
+  </header>
+  <main id="content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {{ function('wp_footer') }}
+</body>
+</html>
