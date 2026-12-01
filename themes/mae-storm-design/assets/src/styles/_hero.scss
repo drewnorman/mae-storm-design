@@ -172,6 +172,58 @@
   font-size: functions.linear-clamp(2.5rem, 2.8125rem, 1250px, 1406px);
 }
 
+.mae-page--about {
+  overflow-x: clip;
+}
+
+.mae-hero--about {
+  isolation: isolate;
+}
+
+.mae-hero--about::before {
+  position: absolute;
+  z-index: -1;
+  top: 56%;
+  left: functions.linear-clamp(4rem, 9rem, breakpoints.$sm, 1440px);
+  width: functions.linear-clamp(29rem, 52rem, 800px, 1434px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+
+  // The About frame puts the gold band about 250px from the center at 1440px.
+  background: radial-gradient(circle closest-side, transparent 5%, #2c2421 26%, #442f25 40%,
+    #5a392a 50%, #624c29 60%, #483b25 69%, #322c21 79%, #25231f 88%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.mae-hero--about .mae-hero__copy {
+  margin-top: functions.linear-clamp(2.75rem, 12rem, 338px, 1477px);
+  max-width: 19rem;
+  font: 400 functions.linear-clamp(1.375rem, 1.875rem, 471px, 1412px) / 1.15 var(--display);
+  text-transform: uppercase;
+}
+
+.mae-page--about .mae-page__body {
+  display: contents;
+}
+
+.mae-page--about .mae-page__body > * {
+  margin-top: 0;
+}
+
+.mae-page--about .mae-page__body > :nth-child(1 of .mae-cards--numbered) {
+  grid-column: details-start / content-end;
+  grid-row: 1;
+}
+
+@media (width >= breakpoints.$md) {
+  .mae-page--about .mae-hero-row {
+    --intro-width: 1.53fr;
+
+    padding-top: functions.linear-clamp(5rem, 7.5rem, 960px, 1441px);
+  }
+}
+
 @media (width < breakpoints.$md) {
   .mae-hero--case > .mae-hero__art img {
     min-height: 0;
@@ -192,6 +244,21 @@
     grid-template-columns: [full-start] var(--edge-space) [content-start details-start] minmax(0, 1fr) [intro-end content-end] var(--edge-space) [full-end];
   }
 
+  .mae-page--about .mae-page__body > :nth-child(1 of .mae-cards--numbered) {
+    grid-row: auto;
+  }
+
+  .mae-hero--about .mae-hero__copy {
+    margin-top: 1.25rem;
+    max-width: 30ch;
+  }
+
+  .mae-hero--about::before {
+    top: 64%;
+    left: functions.linear-clamp(4rem, 10rem, 246px, 615px);
+    width: functions.linear-clamp(26rem, 34rem, 452px, 591px);
+  }
+
   .mae-hero--case .mae-hero__inner {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -208,5 +275,11 @@
 
   .mae-hero__links {
     gap: .6rem;
+  }
+}
+
+@media (width < breakpoints.$md) {
+  .mae-hero--about::before {
+    top: 30%;
   }
 }
