@@ -12,6 +12,8 @@ infra/**/.terraform
 infra/**/*.tfplan
 dist
 
+/plugins/mae-storm-design/build/
+
 # Artwork is stored with WordPress content.
 **/uploads/
 **/*.svg

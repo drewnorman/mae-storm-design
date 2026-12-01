@@ -12,6 +12,8 @@
 *.tfstate.*
 *.tfplan
 
+/plugins/mae-storm-design/build/
+
 # Artwork is stored with WordPress content.
 **/uploads/
 **/*.svg

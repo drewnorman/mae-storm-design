@@ -3,15 +3,17 @@
   "private": true,
   "packageManager": "yarn@4.9.2",
   "scripts": {
-    "build": "yarn build:css && yarn build:js",
+    "build": "yarn build:css && yarn build:js && yarn build:editor",
     "build:css": "sass --no-source-map themes/mae-storm-design/assets/src/app.scss themes/mae-storm-design/assets/dist/app.css",
     "build:js": "esbuild themes/mae-storm-design/assets/src/app.js --bundle --target=es2020 --outfile=themes/mae-storm-design/assets/dist/app.js",
+    "build:editor": "wp-scripts build --webpack-src-dir=plugins/mae-storm-design/src --output-path=plugins/mae-storm-design/build",
     "lint": "yarn lint:styles && yarn lint:js",
     "lint:styles": "stylelint \"themes/*/assets/src/**/*.{scss,css}\" \"themes/*/style.css\"",
     "lint:js": "eslint eslint.config.mjs stylelint.config.mjs \"themes/*/assets/src/**/*.js\" \"plugins/*/src/**/*.js\" \"scripts/**/*.mjs\" --no-error-on-unmatched-pattern"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@wordpress/scripts": "30.27.0",
     "esbuild": "^0.25.0",
     "eslint": "^10.9.1",
     "globals": "^17.11.0",

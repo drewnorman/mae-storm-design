@@ -15,8 +15,12 @@ if (!defined('ABSPATH')) {
 }
 
 require_once __DIR__ . '/features/Feature.php';
-foreach (['Admin', 'Media'] as $name) {
+foreach (['Admin', 'Content', 'Blocks', 'Media'] as $name) {
   require_once __DIR__ . '/features/' . $name . '.php';
   $feature = 'MaeStormDesign\\' . $name;
   (new $feature())->register_hooks();
 }
+register_activation_hook(__FILE__, static function (): void {
+  \MaeStormDesign\Content::register_case_study();
+  flush_rewrite_rules(false);
+});

@@ -4,10 +4,13 @@ FROM docker.io/library/node:24.7.0-bookworm-slim@sha256:7cffa1b5307fcd0089c55ad6
 WORKDIR /app
 COPY package.json yarn.lock .yarnrc.yml ./
 RUN corepack enable && yarn install --immutable
-COPY themes/mae-storm-design/ themes/mae-storm-design/
+COPY themes/mae-storm-design/assets/src/ themes/mae-storm-design/assets/src/
+COPY plugins/mae-storm-design/src/ plugins/mae-storm-design/src/
 RUN yarn build \
     && test -s themes/mae-storm-design/assets/dist/app.css \
-    && test -s themes/mae-storm-design/assets/dist/app.js
+    && test -s themes/mae-storm-design/assets/dist/app.js \
+    && test -s plugins/mae-storm-design/build/index.js \
+    && test -s plugins/mae-storm-design/build/index.asset.php
 
 FROM docker.io/library/composer:2.8.11@sha256:6133e78c003c0625fb763aa131622f537cd696ed14d98b5caa108db9be02ae9b AS dependencies
 WORKDIR /app
@@ -19,6 +22,7 @@ ARG APP_REVISION
 LABEL org.opencontainers.image.revision="${APP_REVISION}"
 ADD --chmod=0755 --checksum=sha256:ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar /usr/local/bin/wp
 COPY --from=dependencies /app/vendor /usr/src/wordpress/wp-content/vendor
+COPY --from=assets /app/plugins/mae-storm-design/build/ /usr/src/wordpress/wp-content/plugins/mae-storm-design/build/
 COPY plugins/mae-storm-design/ /usr/src/wordpress/wp-content/plugins/mae-storm-design/
 COPY themes/mae-storm-design/ /usr/src/wordpress/wp-content/themes/mae-storm-design/
 COPY --from=assets /app/themes/mae-storm-design/assets/dist/ /usr/src/wordpress/wp-content/themes/mae-storm-design/assets/dist/
