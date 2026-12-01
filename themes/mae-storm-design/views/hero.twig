@@ -7,7 +7,13 @@
       {% if hero.lead %}<p class="mae-lead">{{ hero.lead|e }}</p>{% endif %}
       <h1>{{ hero.headline|e }}</h1>
     </div>
-    {% if hero.copy %}<p class="mae-hero__copy">{{ hero.copy|e|nl2br }}</p>{% endif %}
+    {% if hero.copy and layout == 'project' %}
+      <div class="mae-hero__copy">
+        {% for paragraph in hero.copy|split("\n\n") %}<p>{{ paragraph|e|nl2br }}</p>{% endfor %}
+      </div>
+    {% elseif hero.copy %}
+      <p class="mae-hero__copy">{{ hero.copy|e|nl2br }}</p>
+    {% endif %}
     {% if hero.links %}
       <div class="mae-hero__links">
         {% for link in hero.links %}<a class="mae-button" href="{{ link.url|e }}">{{ link.text|e }}</a>{% endfor %}

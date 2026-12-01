@@ -283,3 +283,30 @@
     top: 30%;
   }
 }
+
+.mae-hero--project h1 {
+  font-size: functions.linear-clamp(2rem, 2.8125rem, 1000px, 1406px);
+}
+
+.mae-hero--project .mae-hero__copy {
+  max-width: 33rem;
+}
+
+.mae-hero--project .mae-hero__copy p + p {
+  margin-top: 1.8em;
+  font-family: var(--display);
+  text-transform: uppercase;
+}
+
+@media (width >= breakpoints.$lg) {
+  .mae-page--project .mae-hero-row {
+    --intro-width: .88fr;
+    --details-width: 1fr;
+
+    padding-top: functions.linear-clamp(3.25rem, 4.75rem, 981px, 1434px);
+  }
+
+  .mae-hero--project {
+    padding-top: 2.75rem;
+  }
+}

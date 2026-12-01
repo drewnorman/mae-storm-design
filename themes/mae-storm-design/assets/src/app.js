@@ -24,3 +24,31 @@ if (navigation && toggle) {
   mobile.addEventListener('change', setLayout);
   setLayout();
 }
+
+function bindFormFeedback() {
+  if (!window.jQuery) return;
+  const forms = '.mae-form form';
+  window.jQuery(document).on('forminator:form:submit:failed', forms, function () {
+    const response = this.querySelector('.forminator-response-message.forminator-loading');
+    if (response?.textContent.trim()) {
+      response.classList.remove('forminator-loading');
+      response.classList.add('forminator-error', 'forminator-show');
+      response.removeAttribute('aria-hidden');
+      response.setAttribute('role', 'alert');
+    }
+  });
+  window.jQuery(document).on('forminator:form:submit:success', forms, function () {
+    const response = this.querySelector('.forminator-response-message.forminator-success');
+    if (response?.textContent.trim()) {
+      response.tabIndex = -1;
+      response.setAttribute('role', 'status');
+      response.focus({ preventScroll: true });
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bindFormFeedback, { once: true });
+} else {
+  bindFormFeedback();
+}
