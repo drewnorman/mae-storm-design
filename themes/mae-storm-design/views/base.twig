@@ -8,12 +8,43 @@
 <body class="{{ body_class|e }}">
   {{ function('wp_body_open') }}
   <a class="skip-link" href="#content">{{ __('Skip to content', 'mae-storm-design')|e }}</a>
-  <header class="site-header">
-    <a href="{{ site.url|e }}">{{ site.name|e }}</a>
+  <header class="site-header{{ overlay_header ? ' site-header--overlay' : '' }}">
+    <div class="site-header__inner">
+      <a class="site-logo" href="{{ site.url|e }}">
+        {% if header_logo %}{{ header_logo|raw }}{% else %}{{ site.name|e }}{% endif %}
+      </a>
+      {% if primary_menu %}
+        <button class="site-navigation-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>{{ __('Menu', 'mae-storm-design')|e }}</button>
+        <nav id="site-navigation" class="site-navigation" aria-label="{{ __('Primary navigation', 'mae-storm-design')|e }}">{{ primary_menu|raw }}</nav>
+      {% endif %}
+    </div>
   </header>
   <main id="content" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
+  <footer class="site-footer">
+    <div class="site-footer__main">
+      <a class="site-logo" href="{{ site.url|e }}">
+        {% if footer_logo %}{{ footer_logo|raw }}{% else %}{{ site.name|e }}{% endif %}
+      </a>
+      <div>
+        {% if footer_menu %}
+          <nav aria-label="{{ __('Footer navigation', 'mae-storm-design')|e }}">{{ footer_menu|raw }}</nav>
+        {% endif %}
+        {% if social %}
+          <ul class="site-social" aria-label="{{ __('Social profiles', 'mae-storm-design')|e }}">
+            {% for profile in social %}
+              <li class="site-social__item--{{ profile.key|e }}"><a href="{{ profile.url|e }}" aria-label="{{ profile.label|e }}">{% if profile.icon %}{{ profile.icon|raw }}{% else %}{{ profile.label|e }}{% endif %}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p>© {{ copyright_year }} {{ __('Mae Storm Design, LLC. All rights reserved.', 'mae-storm-design')|e }}</p>
+      {% if privacy_url %}<a href="{{ privacy_url|e }}">{{ __('Privacy Policy', 'mae-storm-design')|e }}</a>{% endif %}
+    </div>
+  </footer>
   {{ function('wp_footer') }}
 </body>
 </html>

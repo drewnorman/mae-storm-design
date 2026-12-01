@@ -6,6 +6,8 @@ COPY package.json yarn.lock .yarnrc.yml ./
 RUN corepack enable && yarn install --immutable
 COPY themes/mae-storm-design/assets/src/ themes/mae-storm-design/assets/src/
 COPY plugins/mae-storm-design/src/ plugins/mae-storm-design/src/
+COPY scripts/generate-scss-breakpoints.mjs scripts/
+COPY plugins/mae-storm-design/breakpoints.json plugins/mae-storm-design/
 RUN yarn build \
     && test -s themes/mae-storm-design/assets/dist/app.css \
     && test -s themes/mae-storm-design/assets/dist/app.js \

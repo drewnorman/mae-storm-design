@@ -1,0 +1,94 @@
+@use 'breakpoints.generated' as breakpoints;
+@use 'functions';
+
+.site-footer {
+  position: relative;
+}
+
+.site-footer__main,
+.site-footer__legal {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  border-top: 1px solid #454545;
+}
+
+.site-footer__main {
+  align-items: flex-start;
+  gap: functions.linear-clamp(1rem, 1.5rem, 320px, 375px);
+  padding-block: functions.linear-clamp(1.75rem, 3.25rem, 875px, 1625px);
+}
+
+.site-footer__main > div {
+  text-align: right;
+}
+
+.site-footer__main .site-logo:has(img) {
+  width: functions.linear-clamp(5rem, 10.125rem, 727px, 1473px);
+}
+
+:where(.site-footer) nav a {
+  font-size: functions.linear-clamp(1.0625rem, 1.4375rem, breakpoints.$xs, 1440px);
+}
+
+.site-footer :is(.mae-nav-cta, .design-nav-cta) > a {
+  padding-inline: functions.linear-clamp(.5rem, 1.3rem, 320px, breakpoints.$sm);
+  font-size: functions.linear-clamp(.875rem, 1.0625rem, 320px, breakpoints.$sm);
+}
+
+.site-footer__main nav li + li {
+  margin-top: .9rem;
+}
+
+.site-footer__legal {
+  align-items: baseline;
+  padding-block: 1.75rem 2.5rem;
+}
+
+.site-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: functions.linear-clamp(.375rem, 1.25rem, 320px, 480px);
+  margin-top: 1.75rem;
+}
+
+.site-social a {
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+
+  &:focus-visible {
+    opacity: .75;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: .75;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transition: opacity .18s ease-out;
+  }
+}
+
+.site-social img {
+  width: auto;
+  height: 1.875rem;
+  max-width: 2.75rem;
+  object-fit: contain;
+}
+
+// The Instagram export has a 28px mark inside a 41px canvas.
+.site-social__item--instagram img {
+  height: 2.625rem;
+}
+
+@media (width < breakpoints.$sm) {
+  .site-footer__legal {
+    flex-wrap: wrap;
+    gap: .6rem;
+  }
+}

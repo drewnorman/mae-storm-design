@@ -1,0 +1,18 @@
+{% extends 'base.twig' %}
+
+{% block content %}
+  <article class="mae-page mae-page--{{ layout|e }}"{% if brand_style %} style="{{ brand_style|e }}"{% endif %}>
+    {% if password_required %}
+      <div class="mae-page__body"><h1>{{ post.title|e }}</h1>{{ function('get_the_password_form', post.id)|raw }}</div>
+    {% else %}
+      {% set split = layout in ['about', 'project'] %}
+      {% if split %}<div class="mae-hero-row">{% endif %}
+        {% include 'hero.twig' %}
+        <div class="mae-page__body">
+          {{ post.paged_content|raw }}
+          {{ function('wp_link_pages') }}
+        </div>
+      {% if split %}</div>{% endif %}
+    {% endif %}
+  </article>
+{% endblock %}

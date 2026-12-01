@@ -1,0 +1,71 @@
+@use 'breakpoints.generated' as breakpoints;
+@use 'functions';
+
+.mae-palette-comparison {
+  display: grid;
+  gap: functions.linear-clamp(1.75rem, 9.5rem, 264px, 1434px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 73rem);
+  justify-self: center;
+}
+
+.mae-palette-comparison img {
+  width: 100%;
+}
+
+.mae-palette-comparison h3 {
+  text-transform: lowercase;
+  font-size: functions.linear-clamp(1.5rem, 2.125rem, 480px, 1440px);
+}
+
+.mae-palette-row {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: functions.linear-clamp(.625rem, 3.125rem, breakpoints.$sm, 1440px);
+  margin-top: 1.25rem;
+  align-items: end;
+}
+
+.mae-palette-row h4 {
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font: 600 .875rem / 1 var(--body-font);
+}
+
+.mae-palette-comparison ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem functions.linear-clamp(.75rem, 2rem, breakpoints.$sm, 1440px);
+  max-width: 27rem;
+  list-style: none;
+  padding: 0;
+}
+
+.mae-palette-comparison li {
+  display: grid;
+  align-content: start;
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+
+.mae-swatch {
+  display: block;
+  order: 1;
+  aspect-ratio: 1;
+  margin-top: .4rem;
+  background: var(--swatch);
+}
+
+.mae-palette-comparison small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width < breakpoints.$sm) {
+  .mae-palette-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

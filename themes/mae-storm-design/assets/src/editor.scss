@@ -1,0 +1,87 @@
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/buttons';
+@use 'styles/page';
+@use 'styles/hero';
+@use 'styles/layout';
+@use 'styles/gallery';
+@use 'styles/palette';
+@use 'styles/portfolio';
+@use 'styles/cards';
+@use 'styles/callouts';
+@use 'styles/motion';
+
+body .is-root-container,
+body .edit-post-visual-editor__post-title-wrapper {
+  padding-inline: var(--edge-space);
+}
+
+.wp-block {
+  max-width: none;
+  margin-block: 0;
+}
+
+.is-root-container > .wp-block + .wp-block {
+  margin-top: var(--space);
+}
+
+.mae-editor-block {
+  min-width: 0;
+
+  :is(h2, h3).wp-block-heading {
+    line-height: .99;
+    text-transform: uppercase;
+  }
+
+  :where(h2, h3) + p {
+    margin-top: 1em;
+  }
+
+  .mae-carousel__arrow {
+    pointer-events: none;
+  }
+}
+
+.mae-editor-media figure {
+  margin-block: 0;
+}
+
+.mae-editor-form :is(input, textarea) {
+  width: 100%;
+}
+
+.mae-editor-form form.forminator-ui {
+  display: block !important;
+}
+
+.mae-editor-form .forminator-response-message:empty {
+  display: none;
+}
+
+.mae-editor-block > .block-list-appender {
+  position: absolute;
+  inset: auto 0 0 auto;
+}
+
+.mae-image-picker .components-button {
+  background: white;
+}
+
+.mae-editor-block.mae-cards--services {
+  margin-top: 3rem;
+}
+
+.mae-editor-block .mae-layout--logos {
+  margin-top: 2rem;
+}
+
+.mae-editor-block :is(.mae-service-title, .design-service-title) {
+  max-width: 13ch;
+  color: #c9c9c9;
+  font-size: clamp(2.75rem, 8vw, 7.5rem);
+}
+
+.mae-editor-block:is(.mae-services, .design-services) > .wp-block-buttons {
+  justify-content: flex-end;
+  margin-top: 3rem;
+}

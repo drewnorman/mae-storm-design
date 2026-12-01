@@ -1,22 +1,18 @@
 {% extends 'base.twig' %}
 
 {% block content %}
-  {% if singular and post %}
-    <article>
-      <h1>{{ post.title|e }}</h1>
-      {{ post.paged_content|raw }}
-      {{ function('wp_link_pages') }}
-    </article>
-  {% else %}
-    <h1>{{ wp_title|default(site.name)|e }}</h1>
-    {% for item in posts %}
-      <article>
-        <h2><a href="{{ item.link|e }}">{{ item.title|e }}</a></h2>
-        <p>{{ item.excerpt({end: '…', read_more: false})|e }}</p>
-      </article>
-    {% else %}
-      <p>{{ __('No content found.', 'mae-storm-design')|e }}</p>
-    {% endfor %}
-    {{ function('the_posts_pagination') }}
-  {% endif %}
+  <div class="mae-page mae-page--standard">
+    <div class="mae-page__body">
+      <h1>{{ wp_title|default(site.name)|e }}</h1>
+      {% for item in posts %}
+        <article>
+          <h2><a href="{{ item.link|e }}">{{ item.title|e }}</a></h2>
+          <p>{{ item.excerpt({end: '…', read_more: false})|e }}</p>
+        </article>
+      {% else %}
+        <p>{{ __('No content found.', 'mae-storm-design')|e }}</p>
+      {% endfor %}
+      {{ function('the_posts_pagination') }}
+    </div>
+  </div>
 {% endblock %}

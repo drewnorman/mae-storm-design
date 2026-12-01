@@ -1,0 +1,122 @@
+@use 'breakpoints.generated' as breakpoints;
+@use 'functions';
+
+.site-header {
+  position: relative;
+  z-index: 2;
+}
+
+.site-header:has(+ main :is(.mae-hero--error, .mae-page--project)) {
+  background: linear-gradient(var(--paper), transparent min(100%, 7.5rem));
+}
+
+// Keep navigation above the artwork when it is too narrow for the desktop composition.
+@media (width >= breakpoints.$xl) {
+  .site-header--overlay {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+}
+
+.site-header__inner,
+.site-footer {
+  padding-inline: var(--edge-space);
+}
+
+.site-header__inner {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 7.5rem;
+  padding-block: 1.25rem;
+}
+
+.site-logo {
+  display: inline-block;
+}
+
+.site-header .site-logo:has(img) {
+  width: functions.linear-clamp(2.8rem, 3.875rem, 1018px, 1409px);
+}
+
+.site-navigation ul,
+.site-footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.site-navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: functions.linear-clamp(1rem, 2rem, 667px, 1333px);
+}
+
+:where(.site-navigation, .site-footer nav) a {
+  --underline-offset: .45rem;
+
+  padding-block: .5rem;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+:is(.site-navigation, .site-footer nav) li:not(.mae-nav-cta, .design-nav-cta) > a,
+.site-footer__legal a,
+.mae-page__body :is(.page-links, .pagination) a {
+  display: inline-block;
+  position: relative;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 var(--underline-offset, 0);
+    border-bottom: .08em solid currentcolor;
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      transition: transform .24s ease-out;
+    }
+  }
+
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+@media (width < breakpoints.$md) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    min-height: 5rem;
+    padding-block: .9rem;
+  }
+
+  .site-navigation {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #5b5b5b;
+    background: var(--paper);
+  }
+
+  .site-navigation ul {
+    display: grid;
+    gap: .6rem;
+  }
+
+  :where(.site-navigation) a {
+    padding-block: .75rem;
+  }
+}

@@ -1,0 +1,18 @@
+@use 'functions';
+
+:root {
+  color-scheme: dark;
+
+  --paper: #1e1e1e;
+  --ink: #fff;
+  --muted: #ccc;
+  --line: #575757;
+  --accent: #ffa843;
+  --display: 'Clash Display', 'Arial Black', arial, sans-serif;
+  --body-font: gotham, system-ui, sans-serif;
+  --copy-size: #{functions.linear-clamp(1rem, 1.25rem, 476px, 1429px)};
+  --edge-space: #{functions.linear-clamp(1rem, 3.125rem, 457px, 1429px)};
+  --space: #{functions.linear-clamp(4.5rem, 7rem, 923px, 1436px)};
+  --radius: #{functions.linear-clamp(.75rem, 1.5rem, 750px, 1500px)};
+  --amber-ring: transparent 13%, #9a371b80 31%, #ad742f8c 40%, #8f742a94 46%, #1e1e1e00 69%;
+}

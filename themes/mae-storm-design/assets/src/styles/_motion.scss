@@ -1,0 +1,62 @@
+@use 'breakpoints.generated' as breakpoints;
+@use 'functions';
+
+@property --bar-shadow-stop {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 36%;
+}
+
+@property --bar-ember-stop {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 68%;
+}
+
+.mae-gradient-bar {
+  display: block;
+  height: functions.linear-clamp(.65rem, 1.625rem, 578px, 1444px);
+  overflow: hidden;
+  pointer-events: none;
+
+  &::before {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #fe854c, #3c3c3c var(--bar-shadow-stop, 36%), #bc3916 var(--bar-ember-stop, 68%), #3c3c3c);
+    content: '';
+  }
+}
+
+:is(.mae-services, .design-services) > .mae-gradient-bar {
+  margin-top: 1rem;
+}
+
+.mae-page--project::before {
+  inset-block: calc(-1 * functions.linear-clamp(12rem, 14rem, breakpoints.$xl, 1493px));
+  background: radial-gradient(ellipse 36% 50% at 109% 50%, transparent 24%, #88391c65 54%, #a5703885 68%, transparent);
+}
+
+.mae-hero--error, .mae-surface--newsletter, .mae-page--project, .mae-callout--light {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    position: absolute;
+    inset-inline: 0;
+    z-index: -1;
+    content: '';
+    pointer-events: none;
+  }
+}
+
+.mae-hero--error, .mae-page--project {
+  overflow-x: clip;
+}
+
+.mae-surface--newsletter, .mae-callout--light {
+  overflow: clip;
+
+  &::before {
+    inset-block: 0;
+  }
+}

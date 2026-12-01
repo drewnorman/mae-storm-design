@@ -1,0 +1,107 @@
+@use 'breakpoints.generated' as breakpoints;
+@use 'functions';
+
+@mixin design {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .65rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: #fff;
+  color: #1e1e1e;
+  font: 700 1.0625rem / 1.15 var(--display);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: none;
+
+  &:focus-visible:not(:disabled) {
+    filter: drop-shadow(3px 3px 0 var(--button-edge, #c57b4d));
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      filter: drop-shadow(3px 3px 0 var(--button-edge, #c57b4d));
+    }
+  }
+
+  &:active:not(:disabled) {
+    filter: drop-shadow(1px 1px 0 var(--button-edge, #c57b4d));
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transition: filter .18s ease-out;
+  }
+}
+
+.mae-button, .wp-block-button__link, :is(.mae-nav-cta, .design-nav-cta) > a {
+  @include design;
+}
+
+.mae-hero__links .mae-button + .mae-button {
+  border-color: currentcolor;
+  background: transparent;
+  color: #fff;
+
+  // A drop shadow would also trace the letters on a transparent button.
+  filter: none;
+  transition-property: box-shadow;
+
+  @media (hover: hover) {
+    &:hover:not(:focus-visible) {
+      box-shadow: 3px 3px 0 var(--button-edge, #c57b4d);
+    }
+  }
+
+  &:active:not(:focus-visible) {
+    box-shadow: 1px 1px 0 var(--button-edge, #c57b4d);
+  }
+}
+
+:is(.mae-services, .design-services) > .wp-block-buttons .wp-block-button__link,
+.wp-block-button.is-style-arrow .wp-block-button__link {
+  --button-edge: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding-inline: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 400;
+  letter-spacing: .16em;
+  font-size: functions.linear-clamp(1.125rem, 1.375rem, 476px, 1429px);
+
+  &::after {
+    content: '⟶' / '';
+    display: inline-block;
+    font-size: 1.5em;
+    line-height: 1;
+    transform-origin: left center;
+  }
+
+  &:is(:hover, :focus-visible) {
+    color: var(--arrow-accent, var(--accent));
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transition: color .2s ease;
+
+    &::after {
+      transition: transform .3s cubic-bezier(.22, .75, .25, 1);
+    }
+
+    &:is(:hover, :focus-visible)::after {
+      transform: translateX(.18em) scaleX(1.18);
+    }
+  }
+}
+
+@media (width < breakpoints.$sm) {
+  .mae-button {
+    padding-inline: .9rem;
+  }
+}

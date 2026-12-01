@@ -1,0 +1,39 @@
+@use 'sass:math';
+@use 'breakpoints.generated' as breakpoints;
+
+@function -to-rem($value) {
+  @if $value == 0 and math.is-unitless($value) {
+    @return 0;
+  }
+
+  @if math.unit($value) == 'px' {
+    @return math.div($value, 16px) * 1rem;
+  }
+
+  @if math.unit($value) == 'rem' {
+    @return $value;
+  }
+
+  @error 'linear-clamp accepts px or rem lengths.';
+}
+
+// Interpolate between two sizes at the specified viewport widths.
+@function linear-clamp(
+  $size-at-min-width,
+  $size-at-max-width,
+  $min-width: breakpoints.$xs,
+  $max-width: breakpoints.$three-xl
+) {
+  $size-at-min-width: -to-rem($size-at-min-width);
+  $size-at-max-width: -to-rem($size-at-max-width);
+  $min-width: -to-rem($min-width);
+  $max-width: -to-rem($max-width);
+  $slope: math.div($size-at-max-width - $size-at-min-width, $max-width - $min-width);
+  $intercept: $size-at-min-width - $min-width * $slope;
+
+  @return clamp(
+    #{math.min($size-at-min-width, $size-at-max-width)},
+    #{$intercept} + #{$slope * 100vw},
+    #{math.max($size-at-min-width, $size-at-max-width)}
+  );
+}

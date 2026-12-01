@@ -1,0 +1,20 @@
+<div class="mae-hero mae-hero--{{ layout|e }}">
+  {% if layout == 'case' and hero_picture %}
+    <div class="mae-hero__art">{{ hero_picture|raw }}</div>
+  {% endif %}
+  <div class="mae-hero__inner">
+    <div class="mae-hero__heading">
+      {% if hero.lead %}<p class="mae-lead">{{ hero.lead|e }}</p>{% endif %}
+      <h1>{{ hero.headline|e }}</h1>
+    </div>
+    {% if hero.copy %}<p class="mae-hero__copy">{{ hero.copy|e|nl2br }}</p>{% endif %}
+    {% if hero.links %}
+      <div class="mae-hero__links">
+        {% for link in hero.links %}<a class="mae-button" href="{{ link.url|e }}">{{ link.text|e }}</a>{% endfor %}
+      </div>
+    {% endif %}
+    {% if layout != 'case' and hero_picture %}
+      <div class="mae-hero__art">{{ hero_picture|raw }}</div>
+    {% endif %}
+  </div>
+</div>

@@ -18,7 +18,9 @@
 **/uploads/
 **/*.svg
 **/*.png
+!/themes/mae-storm-design/assets/site-icon.png
 **/*.jpg
+!/themes/mae-storm-design/screenshot.jpg
 **/*.jpeg
 **/*.gif
 **/*.webp

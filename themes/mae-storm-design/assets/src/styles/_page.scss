@@ -1,0 +1,98 @@
+@use 'breakpoints.generated' as breakpoints;
+@use 'functions';
+
+.mae-page__body {
+  --content-edge: var(--edge-space);
+
+  display: grid;
+  grid-template-columns: [full-start] var(--content-edge) [content-start] minmax(0, 1fr) [content-end] var(--content-edge) [full-end];
+  padding-bottom: var(--space);
+}
+
+.mae-page__body > * {
+  grid-column: content;
+}
+
+.mae-page__body > :is(.mae-section--bleed, .mae-callout--stories) {
+  grid-column: full;
+}
+
+.mae-page__body > * + * {
+  margin-top: var(--space);
+}
+
+.mae-page__body > :is(p, ul, ol, h2, h3) + :is(p, ul, ol, h2, h3) {
+  margin-top: 1rem;
+}
+
+.mae-page--standard .mae-page__body {
+  grid-template-columns: [full-start] minmax(var(--content-edge), 1fr) [content-start] minmax(0, 58rem) [content-end] minmax(var(--content-edge), 1fr) [full-end];
+}
+
+.privacy-policy .mae-page__body {
+  grid-template-columns: [full-start] var(--content-edge) [content-start] minmax(0, 58rem) [content-end] minmax(var(--content-edge), 1fr) [full-end];
+}
+
+.mae-page__body :where(h2, h3) {
+  text-transform: uppercase;
+}
+
+.mae-page__body :where(h2, h3) + p {
+  margin-top: 1em;
+}
+
+.mae-page__body :where(p, h2, h3) + .wp-block-buttons {
+  margin-top: 2rem;
+}
+
+.mae-centered {
+  text-align: center;
+}
+
+.mae-centered p {
+  max-width: 75rem;
+  margin-inline: auto;
+}
+
+.mae-centered .wp-block-buttons {
+  justify-content: center;
+}
+
+.mae-section--narrow {
+  margin-inline: functions.linear-clamp(0, 3rem, 600px, 1200px);
+}
+
+.mae-page__body > .mae-media img {
+  width: 100%;
+}
+
+@media (width >= breakpoints.$md) {
+  .mae-page--home .mae-section--narrow {
+    margin-inline: functions.linear-clamp(2rem, 5rem, 571px, 1429px);
+  }
+}
+
+// Preserve a link cue in prose and allow the underline to wrap with the text.
+.mae-page__body :is(p, li, h2, h3) a:where(:not(.mae-button, .wp-block-button__link, :has(img))) {
+  --link-rule: color-mix(in srgb, currentcolor 45%, transparent);
+
+  text-decoration: none;
+  background:
+    linear-gradient(currentcolor, currentcolor) left bottom / 0 .08em no-repeat,
+    linear-gradient(var(--link-rule), var(--link-rule)) left bottom / 100% .08em no-repeat;
+  box-decoration-break: clone;
+
+  &:focus-visible {
+    background-size: 100% .08em, 100% .08em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-size: 100% .08em, 100% .08em;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transition: background-size .24s ease-out;
+  }
+}

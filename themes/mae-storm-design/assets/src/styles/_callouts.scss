@@ -1,0 +1,82 @@
+@use 'breakpoints.generated' as breakpoints;
+@use 'functions';
+
+.mae-callout {
+  padding: functions.linear-clamp(4rem, 7rem, 914px, 1600px) functions.linear-clamp(1.25rem, 4rem, 400px, breakpoints.$xl);
+  text-align: center;
+}
+
+.mae-callout h2 {
+  font-size: functions.linear-clamp(2rem, 4.375rem, 653px, 1429px);
+}
+
+.mae-callout :is(.mae-lead, .design-lead) {
+  font-size: functions.linear-clamp(1.15rem, 2.875rem, 584px, 1460px);
+  letter-spacing: .2em;
+  line-height: 1.1;
+  margin-bottom: .35rem;
+}
+
+.mae-callout .wp-block-buttons {
+  justify-content: center;
+  margin-top: functions.linear-clamp(1.75rem, 3.75rem, 700px, 1500px);
+}
+
+.mae-callout--light {
+  --eyebrow-ink: #454545;
+  --arrow-accent: #804319;
+
+  overflow: hidden;
+  position: relative;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: #141414;
+}
+
+.mae-callout--light::before {
+  background: radial-gradient(ellipse 60% 180% at 50% calc(-12% + var(--glow-shift, 0px)), #fff 39%, #ffe0a4 59%, #fffdf8 87%);
+}
+
+.mae-callout--light > .mae-gradient-bar {
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.mae-callout--light .wp-block-button__link {
+  background-color: #1e1e1e;
+  color: #fff;
+}
+
+@media (width >= breakpoints.$md) {
+  .mae-callout--light .wp-block-button__link {
+    min-width: functions.linear-clamp(15rem, 26.3125rem, 821px, 1439px);
+    min-height: functions.linear-clamp(3rem, 5.25rem, 828px, 1448px);
+    font-size: functions.linear-clamp(1.25rem, 1.875rem, 400px, 1400px);
+  }
+}
+
+.mae-callout--stories {
+  --orb-radius: #{functions.linear-clamp(11rem, 30rem, 533px, 1455px)};
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: functions.linear-clamp(5.5rem, 14.5rem, 550px, 1450px);
+}
+
+.mae-callout--stories h2 + p {
+  margin-top: functions.linear-clamp(1.25rem, 3.5rem, breakpoints.$sm, 1440px);
+}
+
+.mae-callout--stories::before {
+  position: absolute;
+  z-index: -1;
+  inset: 54% 0 auto;
+
+  // Fit the complete circles and their ±32px scroll travel, even on short callouts.
+  height: calc(2 * var(--orb-radius) + 64px);
+  translate: 0 -50%;
+  background: radial-gradient(circle var(--orb-radius) at -2% calc(50% + var(--glow-shift, 0px)), transparent 27%, #7a301d94 64%, transparent),
+    radial-gradient(circle var(--orb-radius) at 102% calc(50% - var(--glow-shift, 0px)), transparent 27%, #866823bb 64%, transparent);
+  pointer-events: none;
+  content: '';
+}

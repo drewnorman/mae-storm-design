@@ -4,7 +4,7 @@
   "packageManager": "yarn@4.9.2",
   "scripts": {
     "build": "yarn build:css && yarn build:js && yarn build:editor",
-    "build:css": "sass --no-source-map themes/mae-storm-design/assets/src/app.scss themes/mae-storm-design/assets/dist/app.css",
+    "build:css": "node scripts/generate-scss-breakpoints.mjs && sass --load-path=dist/scss --no-source-map themes/mae-storm-design/assets/src/app.scss:themes/mae-storm-design/assets/dist/app.css themes/mae-storm-design/assets/src/editor.scss:themes/mae-storm-design/assets/dist/editor.css",
     "build:js": "esbuild themes/mae-storm-design/assets/src/app.js --bundle --target=es2020 --outfile=themes/mae-storm-design/assets/dist/app.js",
     "build:editor": "wp-scripts build --webpack-src-dir=plugins/mae-storm-design/src --output-path=plugins/mae-storm-design/build",
     "lint": "yarn lint:styles && yarn lint:js",

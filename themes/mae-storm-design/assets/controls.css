@@ -1,0 +1,36 @@
+.mae-fields,
+.mae-editor-row,
+.mae-image-picker {
+  display: grid;
+  gap: 16px;
+  margin-block: 16px;
+}
+
+.mae-fields .components-base-control__field {
+  margin-bottom: 0;
+}
+
+.mae-image-picker {
+  justify-items: start;
+  margin: 0;
+  gap: 8px;
+}
+
+.mae-image-picker img {
+  max-height: 150px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.mae-editor-row {
+  padding: 12px;
+  border: 1px solid #ccc;
+}
+
+@media (width >= 60rem) {
+  #mae-hero-fields .mae-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 8px;
+  }
+}
