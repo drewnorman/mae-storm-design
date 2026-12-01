@@ -1,0 +1,24 @@
+[Unit]
+Description=Mae Storm Design MariaDB
+RequiresMountsFor=/var/lib/shared
+ConditionPathExists=/var/lib/shared/mae-storm-design/releases/launch-enabled
+After=mae-storm-design-secrets.service
+Requires=mae-storm-design-secrets.service
+
+[Container]
+ContainerName=mae-storm-design-db
+Image=docker.io/library/mariadb:11.4.8@sha256:bc474f00629f0123c10f9e1bca193a45d18af15a274cf0656acda64f1086c3b6
+Network=mae-storm-design.network
+EnvironmentFile=/var/lib/shared/mae-storm-design/runtime/database.env
+Volume=/var/lib/shared/mae-storm-design/database:/var/lib/mysql:Z
+PodmanArgs=--memory=512m --cpus=0.75
+Exec=--innodb-buffer-pool-size=128M --max-connections=35
+HealthCmd=healthcheck.sh --connect --innodb_initialized
+HealthInterval=10s
+HealthRetries=6
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

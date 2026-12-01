@@ -1,0 +1,21 @@
+[Unit]
+Description=Mae Storm Design WordPress
+RequiresMountsFor=/var/lib/shared
+ConditionPathExists=/var/lib/shared/mae-storm-design/releases/launch-enabled
+Requires=mae-storm-design-db.service
+After=mae-storm-design-db.service
+
+[Container]
+ContainerName=mae-storm-design
+Image=ghcr.io/drewnorman/mae-storm-design:unconfigured
+Network=mae-storm-design.network
+EnvironmentFile=/var/lib/shared/mae-storm-design/runtime/wordpress.env
+Volume=/var/lib/shared/mae-storm-design/uploads:/var/www/html/wp-content/uploads:Z
+PublishPort=127.0.0.1:8081:80
+PodmanArgs=--memory=640m --cpus=1
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

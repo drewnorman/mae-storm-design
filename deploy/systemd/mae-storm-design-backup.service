@@ -1,0 +1,16 @@
+[Unit]
+Description=Back up Mae Storm Design content
+Wants=mae-storm-design-db.service
+After=mae-storm-design-db.service
+RequiresMountsFor=/var/lib/shared
+ConditionPathExists=/var/lib/shared/mae-storm-design/releases/deployed
+
+[Service]
+Type=oneshot
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+CPUQuota=50%
+MemoryMax=384M
+EnvironmentFile=/etc/mae-storm-design/host.env
+ExecStart=/opt/mae-storm-design/bin/backup.sh --upload
