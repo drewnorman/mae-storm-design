@@ -73,6 +73,10 @@ before replacing records.
 
 ## Rehearse both sites locally
 
+For a production build, run `scripts/fonts/install-clash-display.sh` and
+stage the licensed `gotham-book.woff2` in `themes/mae-storm-design/assets/fonts/`.
+A clean Git checkout uses fallback fonts.
+
 Build and smoke-test the Design image with Podman. Run the shared-host drill
 with a checkout of the Recipes proxy branch.
 

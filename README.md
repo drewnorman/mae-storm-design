@@ -21,5 +21,6 @@ in another terminal to create the initial content.
 Run `just lint` for code checks, `just test-local` for a smoke test, and
 `just dev-down` to stop the stack.
 
+Licensed fonts and WordPress uploads are kept outside Git.
 See the [deployment runbook](docs/cutover.md) for image verification, DNS
 cutover, and rollback.
