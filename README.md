@@ -17,3 +17,6 @@ just dev-up
 Open [the local site](http://wordpress.mae-storm-design.localhost/).
 Run `just lint` for code checks, `just test-local` for a smoke test, and
 `just dev-down` to stop the stack.
+
+See the [deployment runbook](docs/cutover.md) for image verification, DNS
+cutover, and rollback.
