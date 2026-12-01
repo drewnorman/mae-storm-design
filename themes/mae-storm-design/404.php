@@ -7,6 +7,13 @@ use Timber\Timber;
 status_header(404);
 nocache_headers();
 
+$title_case = static fn(string $title): string => preg_replace('/^Page not found\b/', 'Page Not Found', $title);
+add_filter('document_title', $title_case);
+add_filter('wpseo_frontend_presentation', static function ($presentation) use ($title_case) {
+  $presentation->title = $title_case($presentation->title);
+  return $presentation;
+});
+
 $context = mae_design_context();
 $record = get_post((int) get_option('mae_design_404_page'));
 $id = $record && $record->post_type === 'page' && $record->post_status === 'private' ? $record->ID : 0;

@@ -99,6 +99,30 @@
   justify-content: center;
 }
 
+.mae-hero--error::before {
+  --ring-radius: #{functions.linear-clamp(9rem, 21rem, 655px, 1527px)};
+
+  inset-block: calc(-.55 * var(--ring-radius));
+  background: radial-gradient(circle var(--ring-radius) at 33% calc(var(--ring-radius) + 32px), transparent 16%, #755a2b60 45%, transparent),
+    radial-gradient(circle var(--ring-radius) at 67% calc(100% - var(--ring-radius) - 32px), transparent 16%, #8a4a3160 46%, transparent);
+}
+
+.mae-hero--error .mae-hero__inner {
+  min-height: functions.linear-clamp(29rem, 34rem, 1254px, 1470px);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: functions.linear-clamp(4rem, 6rem, 1032px, 1548px);
+}
+
+.mae-hero--error .mae-lead {
+  font-size: functions.linear-clamp(1.125rem, 1.5625rem, 320px, 1440px);
+}
+
+.mae-hero--error h1 {
+  font-size: functions.linear-clamp(2.5rem, 2.8125rem, 1250px, 1406px);
+}
+
 .mae-hero--collection h1 {
   font-size: functions.linear-clamp(2.5rem, 4.6875rem, 762px, 1429px);
 }
