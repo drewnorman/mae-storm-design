@@ -11,6 +11,17 @@ final class Mail implements Feature
     // Never fall through to PHP mail, including when credentials are absent.
     add_filter('pre_wp_mail', static fn($result) => self::host() ? $result : false);
     add_action('phpmailer_init', [$this, 'configure'], PHP_INT_MAX);
+    add_filter('forminator_form_get_admin_email_recipients', [$this, 'site_inbox'], 10, 4);
+  }
+
+  public function site_inbox(array $recipients, array $notification, array $data, $form): array
+  {
+    if (($notification['slug'] ?? '') === Forms::INQUIRY_NOTIFICATION
+      && (int) ($form->id ?? 0) === (int) (get_option('mae_design_forms', [])['inquiry'] ?? 0)) {
+      $inbox = sanitize_email(get_option('admin_email', ''));
+      return $inbox !== '' ? [$inbox] : [];
+    }
+    return $recipients;
   }
 
   private static function host(): ?string

@@ -24,3 +24,7 @@ register_activation_hook(__FILE__, static function (): void {
   \MaeStormDesign\Content::register_case_study();
   flush_rewrite_rules(false);
 });
+
+require_once __DIR__ . '/setup/Forms.php';
+require_once __DIR__ . '/setup/Setup.php';
+(new \MaeStormDesign\Setup())->register_hooks();

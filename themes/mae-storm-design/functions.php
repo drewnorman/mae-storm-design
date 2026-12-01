@@ -27,6 +27,18 @@ add_action('init', static function (): void {
   register_block_style('core/button', ['name' => 'arrow', 'label' => __('Arrow', 'mae-storm-design')]);
 });
 
+// Forminator marks required name and email inputs, but only marks the textarea's label.
+add_filter('forminator_field_text_markup', static function (string $html, array $field): string {
+  if (($field['type'] ?? '') === 'textarea' && filter_var($field['required'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+    $tags = new WP_HTML_Tag_Processor($html);
+    if ($tags->next_tag('textarea')) {
+      $tags->set_attribute('aria-required', 'true');
+      return $tags->get_updated_html();
+    }
+  }
+  return $html;
+}, 10, 2);
+
 add_action('wp_enqueue_scripts', static function (): void {
   $css = 'assets/dist/app.css';
   $js = 'assets/dist/app.js';

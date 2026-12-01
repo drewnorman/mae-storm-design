@@ -15,6 +15,9 @@ just dev-up
 ```
 
 Open [the local site](http://wordpress.mae-storm-design.localhost/).
+On a fresh install, run `local/compose.sh exec -T -u www-data wordpress wp mae setup`
+in another terminal to create the initial content.
+
 Run `just lint` for code checks, `just test-local` for a smoke test, and
 `just dev-down` to stop the stack.
 
