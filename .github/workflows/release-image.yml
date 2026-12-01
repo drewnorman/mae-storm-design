@@ -1,0 +1,79 @@
+name: Build and verify WordPress image
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+      - name: Install development dependencies
+        run: |
+          corepack yarn install --immutable
+          composer install --no-interaction --prefer-dist
+      - name: Lint styles, scripts, templates, and PHP
+        run: |
+          corepack yarn lint
+          composer lint
+
+  image:
+    needs: lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image for smoke test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Containerfile
+          platforms: linux/amd64
+          load: true
+          tags: mae-storm-design:smoke
+          build-args: APP_REVISION=${{ github.sha }}
+      - name: Exercise image with disposable WordPress and MariaDB
+        run: scripts/release/smoke.sh mae-storm-design:smoke
+      - name: Publish the tested image for version tags
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' mae-storm-design:smoke)" = "$GITHUB_SHA"
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag mae-storm-design:smoke "$image:$GITHUB_REF_NAME"
+          docker push "$image:$GITHUB_REF_NAME"
+          reference="$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' mae-storm-design:smoke | awk -v prefix="$image@sha256:" 'index($0,prefix) == 1')"
+          [[ "$reference" =~ @sha256:[a-f0-9]{64}$ ]]
+          mkdir -p release
+          printf '%s\n' "$reference" > release/IMAGE_DIGEST
+          printf '%s\n' "$GITHUB_SHA" > release/GIT_SHA
+      - name: Attach release identity to workflow run
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-image-${{ github.ref_name }}
+          path: release/
+          if-no-files-found: error

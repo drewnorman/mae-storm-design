@@ -1,0 +1,24 @@
+.git
+.direnv
+.env
+.env.*
+node_modules
+vendor
+.yarn/cache
+.yarn/install-state.gz
+**/assets/dist
+local/.env
+infra/**/.terraform
+infra/**/*.tfplan
+dist
+
+# Artwork is stored with WordPress content.
+**/uploads/
+**/*.svg
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.webp
+**/*.avif
+**/*.ico
