@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 require_once __DIR__ . '/features/Feature.php';
-foreach (['Admin'] as $name) {
+foreach (['Admin', 'Media'] as $name) {
   require_once __DIR__ . '/features/' . $name . '.php';
   $feature = 'MaeStormDesign\\' . $name;
   (new $feature())->register_hooks();
