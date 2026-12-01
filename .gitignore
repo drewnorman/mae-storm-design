@@ -7,6 +7,10 @@
 /.yarn/*
 /themes/mae-storm-design/assets/dist/
 /dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
 
 # Artwork is stored with WordPress content.
 **/uploads/
