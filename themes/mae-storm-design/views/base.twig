@@ -14,8 +14,10 @@
         {% if header_logo %}{{ header_logo|raw }}{% else %}{{ site.name|e }}{% endif %}
       </a>
       {% if primary_menu %}
-        <button class="site-navigation-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>{{ __('Menu', 'mae-storm-design')|e }}</button>
-        <nav id="site-navigation" class="site-navigation" aria-label="{{ __('Primary navigation', 'mae-storm-design')|e }}">{{ primary_menu|raw }}</nav>
+        <button class="site-navigation-toggle" type="button" aria-label="{{ __('Menu', 'mae-storm-design')|e }}" aria-controls="site-navigation" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+        <nav id="site-navigation" class="site-navigation" aria-label="{{ __('Primary navigation', 'mae-storm-design')|e }}">
+          <div class="site-navigation__inner">{{ primary_menu|raw }}</div>
+        </nav>
       {% endif %}
     </div>
   </header>

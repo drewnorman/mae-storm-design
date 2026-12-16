@@ -31,6 +31,20 @@
   margin-top: 1rem;
 }
 
+@media (width < breakpoints.$md) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .site-navigation--animating {
+      transition: grid-template-rows .36s cubic-bezier(.4, 0, .2, 1), opacity .28s ease-in-out;
+    }
+
+    .site-navigation-toggle {
+      &::before, &::after, span {
+        transition: transform .24s ease, opacity .18s ease;
+      }
+    }
+  }
+}
+
 .mae-page--project::before {
   inset-block: calc(-1 * functions.linear-clamp(12rem, 14rem, breakpoints.$xl, 1493px));
   background: radial-gradient(ellipse 36% 50% at 109% 50%, transparent 24%, #88391c65 54%, #a5703885 68%, transparent);
