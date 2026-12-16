@@ -60,3 +60,212 @@
     inset-block: 0;
   }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  // Add idle transforms to each orb's placement. Scroll and hover use separate properties.
+  .mae-motion-ready :is(.mae-hero--home, .mae-hero--about, .mae-hero--error, .mae-page--project, .mae-surface--newsletter, .mae-callout)::before {
+    animation: design-orb-drift 8s ease-in-out infinite;
+    animation-composition: add;
+    animation-play-state: paused;
+  }
+
+  @media (width >= breakpoints.$md) {
+    .mae-hero--home::before {
+      transform-origin: 50% 37%;
+    }
+  }
+
+  @keyframes design-orb-drift {
+    0%, 100% {
+      transform: none;
+    }
+
+    50% {
+      transform: translate(3.5%, -3%) scale(1.14);
+    }
+  }
+
+  .mae-motion-ready .mae-cards--services .mae-card::before {
+    animation: design-service-orb 6s ease-in-out infinite paused;
+  }
+
+  .mae-motion-ready .mae-glow-in-view::before,
+  .mae-motion-ready .mae-cards--services .mae-card.mae-glow-in-view::before {
+    animation-play-state: running;
+  }
+
+  .mae-cards--services .mae-card:nth-child(2)::before {
+    animation-delay: -2s;
+  }
+
+  .mae-cards--services .mae-card:nth-child(3)::before {
+    animation-delay: -4s;
+  }
+
+  @keyframes design-service-orb {
+    0%, 100% {
+      transform: none;
+    }
+
+    50% {
+      transform: scale(1.07);
+    }
+  }
+
+  .mae-callout--stories, .mae-cards--services .mae-card {
+    --orb-hover-scale: 1.025;
+
+    &::before {
+      transition: scale .5s ease-in-out;
+    }
+
+    &:has(:focus-visible)::before {
+      scale: var(--orb-hover-scale);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover::before {
+        scale: var(--orb-hover-scale);
+      }
+    }
+  }
+
+  .mae-gradient-bar.bar-observed::before {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .mae-gradient-bar.bar-revealed::before {
+    transform: none;
+    animation: design-bar-grow 1s cubic-bezier(.2, .7, .25, 1) backwards,
+      design-bar-flow 9s ease-in-out 1s infinite;
+    animation-play-state: running, paused;
+  }
+
+  .mae-gradient-bar.bar-in-view::before {
+    animation-play-state: running, running;
+  }
+
+  @keyframes design-bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes design-bar-flow {
+    0%, 100% {
+      --bar-shadow-stop: 36%;
+      --bar-ember-stop: 68%;
+    }
+
+    35% {
+      --bar-shadow-stop: 54%;
+      --bar-ember-stop: 85%;
+    }
+
+    70% {
+      --bar-shadow-stop: 18%;
+      --bar-ember-stop: 47%;
+    }
+  }
+
+  .mae-awaiting {
+    opacity: 0;
+  }
+
+  .mae-entering {
+    animation: design-enter-copy .65s cubic-bezier(.18, .68, .24, 1) backwards;
+    animation-delay: var(--entrance-delay, 0s);
+  }
+
+  :is(.mae-hero__heading, h1, h2, h3, h4, h5, h6).mae-entering {
+    animation-name: design-enter-heading;
+    animation-duration: .8s;
+  }
+
+  .mae-card.mae-entering {
+    animation-name: design-enter-card;
+  }
+
+  :is(figure, img).mae-entering {
+    animation-name: design-enter-art;
+    animation-duration: .9s;
+  }
+
+  .mae-media--logo.mae-entering {
+    animation-name: design-enter-mark;
+  }
+
+  .mae-page--about .mae-cards--numbered {
+    > .mae-card:nth-child(2) {
+      --entrance-delay: 180ms;
+    }
+
+    > .mae-card:nth-child(3) {
+      --entrance-delay: 360ms;
+    }
+  }
+
+  @media (width >= breakpoints.$sm) {
+    .mae-cards--services, .mae-layout--logos, .mae-layout:has(> .mae-media--crop) {
+      > :nth-child(2) {
+        --entrance-delay: 75ms;
+      }
+
+      > :nth-child(3) {
+        --entrance-delay: 150ms;
+      }
+    }
+  }
+
+  @keyframes design-enter-copy {
+    from {
+      opacity: 0;
+      translate: 0 .625rem;
+    }
+  }
+
+  @keyframes design-enter-heading {
+    from {
+      opacity: .2;
+      clip-path: inset(0 0 90%);
+      translate: 0 1rem;
+    }
+
+    to {
+      clip-path: inset(-.15em);
+    }
+  }
+
+  @keyframes design-enter-card {
+    from {
+      opacity: 0;
+      translate: -1.25rem 0;
+    }
+  }
+
+  @keyframes design-enter-art {
+    from {
+      opacity: .2;
+      clip-path: inset(5% 3% round var(--radius));
+      scale: .975;
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes design-enter-mark {
+    from {
+      opacity: 0;
+      scale: .87;
+    }
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  #content [style] {
+    --glow-shift: 0px !important;
+  }
+}

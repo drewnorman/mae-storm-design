@@ -86,6 +86,11 @@
   letter-spacing: .02em;
 }
 
+.mae-hero__word {
+  display: inline-block;
+  transform-origin: left bottom;
+}
+
 .mae-hero--home .mae-hero__copy {
   max-width: none;
   margin-top: .8rem;

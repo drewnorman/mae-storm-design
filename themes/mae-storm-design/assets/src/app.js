@@ -1,5 +1,7 @@
 import './gallery';
 import { md } from '../../../../plugins/mae-storm-design/breakpoints.json';
+import { initScrollMotion } from './scroll-motion';
+
 const navigation = document.getElementById('site-navigation');
 const toggle = document.querySelector('.site-navigation-toggle');
 const mobile = window.matchMedia(`(width < ${md})`);
@@ -52,3 +54,5 @@ if (document.readyState === 'loading') {
 } else {
   bindFormFeedback();
 }
+
+initScrollMotion(document.getElementById('content'));
