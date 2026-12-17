@@ -6,15 +6,30 @@ on:
     branches: [main]
     tags: ["v*"]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      sha:
+        type: string
+        required: true
 
 permissions:
   contents: read
+
+env:
+  REVISION: ${{ inputs.sha || github.sha }}
+  RELEASE_TAG: ${{ inputs.tag || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.ref_name) || '' }}
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -40,6 +55,9 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
       - uses: docker/setup-buildx-action@v3
       - name: Build image for smoke test
         uses: docker/build-push-action@v6
@@ -49,31 +67,31 @@ jobs:
           platforms: linux/amd64
           load: true
           tags: mae-storm-design:smoke
-          build-args: APP_REVISION=${{ github.sha }}
+          build-args: APP_REVISION=${{ env.REVISION }}
       - name: Exercise image with disposable WordPress and MariaDB
         run: scripts/release/smoke.sh mae-storm-design:smoke
       - name: Publish the tested image for version tags
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        if: env.RELEASE_TAG != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          test "$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' mae-storm-design:smoke)" = "$GITHUB_SHA"
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' mae-storm-design:smoke)" = "$REVISION"
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker tag mae-storm-design:smoke "$image:$GITHUB_REF_NAME"
-          docker push "$image:$GITHUB_REF_NAME"
+          docker tag mae-storm-design:smoke "$image:$RELEASE_TAG"
+          docker push "$image:$RELEASE_TAG"
           reference="$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' mae-storm-design:smoke | awk -v prefix="$image@sha256:" 'index($0,prefix) == 1')"
           [[ "$reference" =~ @sha256:[a-f0-9]{64}$ ]]
           mkdir -p release
           printf '%s\n' "$reference" > release/IMAGE_DIGEST
-          printf '%s\n' "$GITHUB_SHA" > release/GIT_SHA
+          printf '%s\n' "$REVISION" > release/GIT_SHA
       - name: Attach release identity to workflow run
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        if: env.RELEASE_TAG != ''
         uses: actions/upload-artifact@v4
         with:
-          name: release-image-${{ github.ref_name }}
+          name: release-image-${{ env.RELEASE_TAG }}
           path: release/
           if-no-files-found: error
