@@ -24,6 +24,30 @@ jobs:
       - id: release
         uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
+          skip-github-pull-request: true
+          config-file: .github/release-please/config.json
+          manifest-file: .github/release-please/manifest.json
+
+  release-pr:
+    needs: release-please
+    runs-on: ubuntu-latest
+    permissions: {}
+    environment: release-please
+    steps:
+      - name: Create a repository-scoped installation token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_PLEASE_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_PLEASE_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+      - name: Open or update the release pull request
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+        with:
+          token: ${{ steps.app.outputs.token }}
+          skip-github-release: true
           config-file: .github/release-please/config.json
           manifest-file: .github/release-please/manifest.json
 
