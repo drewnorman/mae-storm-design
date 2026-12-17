@@ -6,21 +6,12 @@ on:
     branches: [main]
     tags: ["v*"]
   workflow_dispatch:
-  workflow_call:
-    inputs:
-      tag:
-        type: string
-        required: true
-      sha:
-        type: string
-        required: true
 
 permissions:
   contents: read
 
 env:
-  REVISION: ${{ inputs.sha || github.sha }}
-  RELEASE_TAG: ${{ inputs.tag || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.ref_name) || '' }}
+  RELEASE_TAG: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
 
 jobs:
   lint:
@@ -28,7 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.REVISION }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -56,7 +46,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.REVISION }}
           persist-credentials: false
       - uses: docker/setup-buildx-action@v3
       - name: Build image for smoke test
@@ -67,7 +56,7 @@ jobs:
           platforms: linux/amd64
           load: true
           tags: mae-storm-design:smoke
-          build-args: APP_REVISION=${{ env.REVISION }}
+          build-args: APP_REVISION=${{ github.sha }}
       - name: Exercise image with disposable WordPress and MariaDB
         run: scripts/release/smoke.sh mae-storm-design:smoke
       - name: Publish the tested image for version tags
@@ -78,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          test "$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' mae-storm-design:smoke)" = "$REVISION"
+          test "$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' mae-storm-design:smoke)" = "$GITHUB_SHA"
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker tag mae-storm-design:smoke "$image:$RELEASE_TAG"
@@ -87,7 +76,7 @@ jobs:
           [[ "$reference" =~ @sha256:[a-f0-9]{64}$ ]]
           mkdir -p release
           printf '%s\n' "$reference" > release/IMAGE_DIGEST
-          printf '%s\n' "$REVISION" > release/GIT_SHA
+          printf '%s\n' "$GITHUB_SHA" > release/GIT_SHA
       - name: Attach release identity to workflow run
         if: env.RELEASE_TAG != ''
         uses: actions/upload-artifact@v4
