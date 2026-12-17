@@ -2,12 +2,12 @@ name: Release Please
 
 on:
   push:
-    branches: [main]
+    branches: [codex/verify-release-checks]
 
 permissions:
   contents: read
 
-concurrency: release-please-main
+concurrency: verify-release-checks
 
 jobs:
   release-please:
@@ -24,17 +24,7 @@ jobs:
       - id: release
         uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
+          target-branch: codex/verify-release-checks
+          skip-github-release: true
           config-file: .github/release-please/config.json
           manifest-file: .github/release-please/manifest.json
-
-  # Tags created by GITHUB_TOKEN do not trigger another push workflow.
-  publish:
-    needs: release-please
-    if: needs.release-please.outputs.created == 'true'
-    permissions:
-      contents: read
-      packages: write
-    uses: ./.github/workflows/release-image.yml
-    with:
-      tag: ${{ needs.release-please.outputs.tag }}
-      sha: ${{ needs.release-please.outputs.sha }}
