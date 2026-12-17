@@ -4,7 +4,7 @@
  * Plugin Name: Mae Storm Design
  * Description: Content and editor features for the Mae Storm Design website.
  * x-release-please-start-version
- * Version: 0.1.0
+ * Version: 0.1.1
  * x-release-please-end
  * Requires PHP: 8.3
  * Text Domain: mae-storm-design
