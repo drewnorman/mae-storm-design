@@ -215,7 +215,7 @@ export MAE_STORM_EATS_BIN_DIR="$DRILL_TMP/eats/bin"
 export MAE_STORM_DESIGN_ROOT="$DRILL_TMP/design"
 export MAE_STORM_DESIGN_QUADLET_DIR="$DRILL_TMP/design/wordpress.container.d"
 export MAE_STORM_DESIGN_ORIGIN="http://127.0.0.1:$DRILL_DESIGN_PORT"
-export MAE_STORM_DESIGN_HTTP_HOST=maestormdesign.com
+export MAE_STORM_DESIGN_HTTP_HOST=maestorm.design
 export MAE_STORM_DESIGN_DB_CONTAINER=mae-storm-design-db
 export DRILL_CA="$DRILL_TMP/caddy-data/caddy/pki/authorities/local/root.crt"
 design_ops="$DRILL_TMP/design-ops"
@@ -266,7 +266,7 @@ WORDPRESS_DB_HOST=mae-storm-design-db
 WORDPRESS_DB_NAME=wordpress
 WORDPRESS_DB_USER=wordpress
 WORDPRESS_DB_PASSWORD=design-disposable-db
-MAE_STORM_DESIGN_SITE_URL=https://maestormdesign.com
+MAE_STORM_DESIGN_SITE_URL=https://maestorm.design
 MAE_STORM_DESIGN_ADMIN_USER=drill-admin
 MAE_STORM_DESIGN_ADMIN_PASSWORD=design-disposable-admin
 MAE_STORM_DESIGN_ADMIN_EMAIL=design-admin@example.invalid
@@ -327,32 +327,32 @@ while_peer_serves eats.maestorm.com "$design_ops/deploy.sh" "$DRILL_DESIGN_OLD" 
 while_peer_serves eats.maestorm.com "$design_ops/deploy.sh" "$DRILL_DESIGN_NEW" "$new_revision"
 while_peer_serves eats.maestorm.com "$design_ops/rollback.sh"
 grep -Fxq "$DRILL_DESIGN_OLD"$'\t'"$old_revision" "$MAE_STORM_DESIGN_ROOT/releases/deployed"
-while_peer_serves maestormdesign.com "$eats_root/scripts/production/deploy.sh" 0.10.1 "$DRILL_EATS_NEW" "$infra_sha"
-while_peer_serves maestormdesign.com "$eats_root/scripts/production/deploy.sh" 0.10.0 "$DRILL_EATS_OLD" "$infra_sha"
+while_peer_serves maestorm.design "$eats_root/scripts/production/deploy.sh" 0.10.1 "$DRILL_EATS_NEW" "$infra_sha"
+while_peer_serves maestorm.design "$eats_root/scripts/production/deploy.sh" 0.10.0 "$DRILL_EATS_OLD" "$infra_sha"
 grep -Fxq "IMAGE=$DRILL_EATS_OLD" "$MAE_STORM_EATS_SHARED_ROOT/releases/deployed.env"
 
-check_origin maestormdesign.com / >"$DRILL_TMP/design-page"
+check_origin maestorm.design / >"$DRILL_TMP/design-page"
 grep -Fq 'Mae Storm Design' "$DRILL_TMP/design-page"
 check_origin eats.maestorm.com /wp-login.php >/dev/null
 query='ref=one%2Ftwo&ref=three'
-for alias in maestorm.design www.maestorm.design www.maestormdesign.com; do
+for alias in maestormdesign.com www.maestorm.design www.maestormdesign.com; do
     result="$(check_origin "$alias" '/wp-login.php?drill=1' --output /dev/null --write-out '%{http_code} %{redirect_url}')"
-    test "$result" = '301 https://maestormdesign.com/wp-login.php?drill=1'
+    test "$result" = '301 https://maestorm.design/wp-login.php?drill=1'
 done
 for host in maestorm.design maestormdesign.com www.maestorm.design www.maestormdesign.com; do
     result="$(check_origin "$host" "/home?$query" --output /dev/null --write-out '%{http_code} %{redirect_url}')"
-    test "$result" = "301 https://maestormdesign.com/?$query"
+    test "$result" = "301 https://maestorm.design/?$query"
     test "$(check_http_redirect "$host" "/home?$query")" = "$result"
     result="$(check_origin "$host" /home --output /dev/null --write-out '%{http_code} %{redirect_url}')"
-    test "$result" = '301 https://maestormdesign.com/'
+    test "$result" = '301 https://maestorm.design/'
     for path in /sitemap.xml /wp-sitemap.xml; do
         result="$(check_origin "$host" "$path?$query" --output /dev/null --write-out '%{http_code} %{redirect_url}')"
-        test "$result" = "301 https://maestormdesign.com/sitemap_index.xml?$query"
+        test "$result" = "301 https://maestorm.design/sitemap_index.xml?$query"
         test "$(check_http_redirect "$host" "$path?$query")" = "$result"
     done
     for path in presentations blog-headers hand-lettering motion-graphics live-events email print websites social-media; do
         result="$(check_origin "$host" "/home/$path?$query" --output /dev/null --write-out '%{http_code} %{redirect_url}')"
-        test "$result" = "301 https://maestormdesign.com/case-studies/?$query"
+        test "$result" = "301 https://maestorm.design/case-studies/?$query"
         test "$(check_http_redirect "$host" "/home/$path?$query")" = "$result"
     done
 done
@@ -361,11 +361,11 @@ sha256sum "$DRILL_CA" >"$DRILL_TMP/ca.sha256"
 "$DRILL_PODMAN" restart "$caddy" >/dev/null
 for _ in {1..20}; do
     if check_origin eats.maestorm.com /wp-login.php >/dev/null 2>&1 \
-        && check_origin maestormdesign.com / >/dev/null 2>&1; then break; fi
+        && check_origin maestorm.design / >/dev/null 2>&1; then break; fi
     sleep 1
 done
 check_origin eats.maestorm.com /wp-login.php >/dev/null
-check_origin maestormdesign.com / >/dev/null
+check_origin maestorm.design / >/dev/null
 sha256sum --check "$DRILL_TMP/ca.sha256"
 printf '%s\n' 'Both sites returned after restarting the same Caddy container with its persistent configuration and CA.'
 
@@ -392,6 +392,6 @@ done
 ' >"$DRILL_TMP/restore-post"
 grep -Fxq 'Design restore fixture' "$DRILL_TMP/restore-post"
 cmp "$MAE_STORM_DESIGN_ROOT/uploads/design-drill.txt" "$DRILL_TMP/restore-uploads/design-drill.txt"
-check_origin maestormdesign.com / >/dev/null
+check_origin maestorm.design / >/dev/null
 check_origin eats.maestorm.com /wp-login.php >/dev/null
 printf '%s\n' 'Shared-host drill passed, including both rollbacks, persistent Caddy restart, alias redirects, and an isolated Design SQL and uploads restore.'

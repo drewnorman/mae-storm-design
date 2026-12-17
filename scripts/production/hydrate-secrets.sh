@@ -44,7 +44,7 @@ files = {
         "WORDPRESS_DB_HOST": "mae-storm-design-db",
         "WORDPRESS_DB_NAME": "wordpress", "WORDPRESS_DB_USER": "wordpress",
         "WORDPRESS_DB_PASSWORD": values["db_password"],
-        "MAE_STORM_DESIGN_SITE_URL": "https://maestormdesign.com",
+        "MAE_STORM_DESIGN_SITE_URL": "https://maestorm.design",
         **{"MAE_STORM_DESIGN_" + key.upper(): values[key] for key in ("admin_user", "admin_email", "admin_password")},
         **{"WORDPRESS_" + key: values[key] for key in salts},
         **{"MAE_STORM_DESIGN_" + key.upper(): values[key] for key in mailgun if key in values},

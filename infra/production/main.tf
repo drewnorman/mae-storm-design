@@ -5,7 +5,7 @@ data "google_compute_instance" "shared" {
 
 locals {
   host_identity = "serviceAccount:${one(data.google_compute_instance.shared.service_account).email}"
-  domain        = "maestormdesign.com"
+  domain        = "maestorm.design"
 }
 
 resource "google_secret_manager_secret" "wordpress" {

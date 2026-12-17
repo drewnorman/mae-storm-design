@@ -1,6 +1,6 @@
 # Mae Storm Design production cutover and rollback
 
-Canonical WordPress URL is `https://maestormdesign.com`. Caddy serves HTTPS on the
+Canonical WordPress URL is `https://maestorm.design`. Caddy serves HTTPS on the
 shared Recipes VM, with Eats at `127.0.0.1:8080` and Design at
 `127.0.0.1:8081`. Design stores its database, uploads and release records under
 `/var/lib/shared/mae-storm-design`. OpenTofu setup and review are documented in
@@ -138,7 +138,7 @@ adapter for host systemd commands.
      --zone us-central1-a --tunnel-through-iap
    sudo ./scripts/production/install.sh "$PROJECT_ID" "$DESIGN_BACKUP_BUCKET"
    sudo /opt/mae-storm-design/bin/deploy.sh "$IMAGE_DIGEST" "$GIT_SHA"
-   curl -fsS -H 'Host: maestormdesign.com' -H 'X-Forwarded-Proto: https' \
+   curl -fsS -H 'Host: maestorm.design' -H 'X-Forwarded-Proto: https' \
      http://127.0.0.1:8081/wp-login.php
    ```
 
@@ -187,7 +187,7 @@ adapter for host systemd commands.
    for request in {1..20}; do
      curl -fsS --max-time 8 https://eats.maestorm.com/ -o /dev/null &
      eats=$!
-     curl -fsS --max-time 8 -H 'Host: maestormdesign.com' -H 'X-Forwarded-Proto: https' \
+     curl -fsS --max-time 8 -H 'Host: maestorm.design' -H 'X-Forwarded-Proto: https' \
        http://127.0.0.1:8081/ -o /dev/null &
      design=$!
      wait "$eats"
@@ -232,7 +232,7 @@ adapter for host systemd commands.
      curl -fsS -D - -o /dev/null "http://$host/home?ref=one%2Ftwo&ref=three"
      curl -fsSL -o /dev/null "https://$host/"
    done
-   curl -fsS https://maestormdesign.com/sitemap_index.xml -o /dev/null
+   curl -fsS https://maestorm.design/sitemap_index.xml -o /dev/null
    curl -fsS https://eats.maestorm.com/ -o /dev/null
    ```
 

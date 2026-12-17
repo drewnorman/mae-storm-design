@@ -1,30 +1,30 @@
 (mae_storm_design_legacy) {
     @legacyHome path /home /home/
-    redir @legacyHome https://maestormdesign.com/{http.request.orig_uri.prefixed_query} 301
+    redir @legacyHome https://maestorm.design/{http.request.orig_uri.prefixed_query} 301
 
     @legacyPortfolio path /home/presentations /home/blog-headers /home/hand-lettering /home/motion-graphics /home/live-events /home/email /home/print /home/websites /home/social-media
-    redir @legacyPortfolio https://maestormdesign.com/case-studies/{http.request.orig_uri.prefixed_query} 301
+    redir @legacyPortfolio https://maestorm.design/case-studies/{http.request.orig_uri.prefixed_query} 301
 
     @legacySitemap path /sitemap.xml /wp-sitemap.xml
-    redir @legacySitemap https://maestormdesign.com/sitemap_index.xml{http.request.orig_uri.prefixed_query} 301
+    redir @legacySitemap https://maestorm.design/sitemap_index.xml{http.request.orig_uri.prefixed_query} 301
 }
 
-maestormdesign.com {
+maestorm.design {
     import mae_storm_design_legacy
     reverse_proxy 127.0.0.1:8081
 }
 
-maestorm.design, www.maestormdesign.com, www.maestorm.design {
+maestormdesign.com, www.maestormdesign.com, www.maestorm.design {
     import mae_storm_design_legacy
-    redir https://maestormdesign.com{uri} 301
+    redir https://maestorm.design{uri} 301
 }
 
-http://maestormdesign.com {
+http://maestorm.design {
     import mae_storm_design_legacy
-    redir https://maestormdesign.com{uri} 308
+    redir https://maestorm.design{uri} 308
 }
 
-http://maestorm.design, http://www.maestormdesign.com, http://www.maestorm.design {
+http://maestormdesign.com, http://www.maestormdesign.com, http://www.maestorm.design {
     import mae_storm_design_legacy
-    redir https://maestormdesign.com{uri} 301
+    redir https://maestorm.design{uri} 301
 }
