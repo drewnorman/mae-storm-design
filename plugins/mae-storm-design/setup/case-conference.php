@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MaeStormDesign;
 
-$title = 'Conference on Domestic Violence';
+$title = '2026 National Conference on Domestic Violence';
 $lead = 'National Domestic Violence Hotline';
 $summary = 'Creating a conference experience that informed, connected, and inspired advocates.';
 $body = self::design(

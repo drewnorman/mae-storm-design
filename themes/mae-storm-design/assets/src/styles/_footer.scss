@@ -1,3 +1,4 @@
+@use 'buttons';
 @use 'breakpoints.generated' as breakpoints;
 @use 'functions';
 
@@ -42,6 +43,7 @@
 
 .site-footer__legal {
   align-items: baseline;
+  font-size: functions.linear-clamp(.8125rem, .9375rem, breakpoints.$sm, 1440px);
   padding-block: 1.75rem 2.5rem;
 }
 
@@ -59,19 +61,7 @@
   min-height: 2.75rem;
   place-items: center;
 
-  &:focus-visible {
-    opacity: .75;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      opacity: .75;
-    }
-  }
-
-  @media screen and (prefers-reduced-motion: no-preference) {
-    transition: opacity .18s ease-out;
-  }
+  @include buttons.icon-hover;
 }
 
 .site-social img {

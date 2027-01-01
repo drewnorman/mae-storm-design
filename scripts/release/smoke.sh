@@ -101,6 +101,7 @@ grep -Fq 'Unforgettable Experiences' "$test_dir/home"
         $slides = $gallery["innerBlocks"];
         if ($slug === "lils-legacy-challenge") {
             if (empty($slides[1]["attrs"]["expandable"])) WP_CLI::error("Missing email viewer.");
+            if (($slides[1]["attrs"]["expandLabel"] ?? "") !== "View full email") WP_CLI::error("Unexpected email preview label.");
         } elseif (empty($gallery["attrs"]["carousel"]) || count($slides) !== 2) {
             WP_CLI::error("Expected a separate two-photo carousel on " . $slug);
         }
@@ -148,9 +149,11 @@ grep -oE 'class="mae-case-link" href="[^"]+"' "$test_dir/cases" | cut -d '"' -f 
 diff -u "$test_dir/expected-links" "$test_dir/card-links"
 curl -fsS "$site_url/case-studies/ndvh-conference/" -o "$test_dir/conference"
 grep -Fq 'Bringing the Identity to Life' "$test_dir/conference"
+grep -Fq '2026 National Conference on Domestic Violence' "$test_dir/conference"
 curl -fsS "$site_url/case-studies/teen-dating-abuse-helpline-campaign/" -o "$test_dir/helpline"
 grep -Fq 'Original palette' "$test_dir/helpline"
 grep -Fq 'New palette' "$test_dir/helpline"
+grep -Fq 'name="format-detection" content="telephone=no"' "$test_dir/helpline"
 curl -fsS "$site_url/case-studies/lils-legacy-challenge/" -o "$test_dir/lil"
 grep -Fq "Defining the Brand Direction" "$test_dir/lil"
 grep -Fq "og:image" "$test_dir/home"

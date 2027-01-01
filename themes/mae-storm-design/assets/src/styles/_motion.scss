@@ -45,9 +45,13 @@
   }
 }
 
+.mae-page--project {
+  --project-ring: transparent 24%, #88391c65 54%, #a5703885 68%, transparent;
+}
+
 .mae-page--project::before {
   inset-block: calc(-1 * functions.linear-clamp(12rem, 14rem, breakpoints.$xl, 1493px));
-  background: radial-gradient(ellipse 36% 50% at 109% 50%, transparent 24%, #88391c65 54%, #a5703885 68%, transparent);
+  background: radial-gradient(ellipse 36% 50% at 109% 50%, var(--project-ring));
 }
 
 .mae-hero--error, .mae-surface--newsletter, .mae-page--project, .mae-callout--light {
@@ -60,6 +64,29 @@
     z-index: -1;
     content: '';
     pointer-events: none;
+  }
+}
+
+@media (width < breakpoints.$lg) {
+  .mae-page--project::before {
+    content: none;
+  }
+
+  .mae-page--project .mae-form--inquiry {
+    position: relative;
+
+    &::before {
+      --ring-radius: clamp(17rem, 75vw, 19rem);
+
+      position: absolute;
+      z-index: -1;
+      inset: 50% calc(-1 * var(--edge-space)) auto 0;
+      height: calc(2 * var(--ring-radius));
+      translate: 0 -50%;
+      background: radial-gradient(circle var(--ring-radius) at 100% 50%, var(--project-ring));
+      content: '';
+      pointer-events: none;
+    }
   }
 }
 
@@ -77,7 +104,7 @@
 
 @media screen and (prefers-reduced-motion: no-preference) {
   // Add idle transforms to each orb's placement. Scroll and hover use separate properties.
-  .mae-motion-ready :is(.mae-hero--home, .mae-hero--about, .mae-hero--error, .mae-page--project, .mae-surface--newsletter, .mae-callout)::before {
+  .mae-motion-ready :is(.mae-hero--home, .mae-hero--about, .mae-hero--error, .mae-page--project, .mae-form--inquiry, .mae-surface--newsletter, .mae-callout)::before {
     animation: design-orb-drift 8s ease-in-out infinite;
     animation-composition: add;
     animation-play-state: paused;
@@ -104,6 +131,7 @@
   }
 
   .mae-motion-ready .mae-glow-in-view::before,
+  .mae-motion-ready .mae-glow-in-view .mae-form--inquiry::before,
   .mae-motion-ready .mae-cards--services .mae-card.mae-glow-in-view::before {
     animation-play-state: running;
   }
@@ -208,16 +236,6 @@
 
   .mae-media--logo.mae-entering {
     animation-name: design-enter-mark;
-  }
-
-  .mae-page--about .mae-cards--numbered {
-    > .mae-card:nth-child(2) {
-      --entrance-delay: 180ms;
-    }
-
-    > .mae-card:nth-child(3) {
-      --entrance-delay: 360ms;
-    }
   }
 
   @media (width >= breakpoints.$sm) {

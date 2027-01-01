@@ -133,7 +133,7 @@ function expand(link) {
   toolbar.className = 'mae-viewer__toolbar';
   const close = document.createElement('button');
   close.type = 'button';
-  close.setAttribute('aria-label', 'Close full image');
+  close.setAttribute('aria-label', 'Close preview');
   toolbar.append(close);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {

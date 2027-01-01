@@ -1,4 +1,5 @@
 @use 'breakpoints.generated' as breakpoints;
+@use 'buttons';
 
 .mae-page__body:has(.mae-carousel) {
   overflow-x: clip;
@@ -34,9 +35,7 @@
     content: '';
   }
 
-  &:hover {
-    background: var(--accent);
-  }
+  @include buttons.glow;
 
   & + & {
     right: .625rem;
@@ -93,15 +92,13 @@
     width: fit-content;
     margin-inline: auto;
     padding: .8rem 1.25rem;
-    border-radius: 2rem;
     background: white;
     color: #1e1e1e;
-    font: 700 1rem var(--display);
+    font: 400 1rem var(--display);
+    text-transform: uppercase;
   }
 
-  &:is(:hover, :focus-visible) span {
-    background: var(--accent);
-  }
+  @include buttons.glow('> span');
 }
 
 .mae-expand img {
@@ -147,9 +144,8 @@ body:has(.mae-viewer[open]) {
     height: 2.75rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
-    background: #fff;
-    color: var(--paper);
+    background: transparent;
+    color: var(--ink);
     cursor: pointer;
 
     &::before, &::after {
@@ -164,9 +160,7 @@ body:has(.mae-viewer[open]) {
       transform: rotate(-45deg);
     }
 
-    &:is(:hover, :focus-visible) {
-      background: var(--accent);
-    }
+    @include buttons.icon-hover;
   }
 }
 

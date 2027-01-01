@@ -14,6 +14,7 @@
 }
 
 .mae-palette-comparison h3 {
+  font-family: var(--body-font);
   text-transform: lowercase;
   font-size: functions.linear-clamp(1.5rem, 2.125rem, 480px, 1440px);
 }
@@ -37,7 +38,7 @@
 
 .mae-palette-comparison ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
   gap: 1.2rem functions.linear-clamp(.75rem, 2rem, breakpoints.$sm, 1440px);
   max-width: 27rem;
   list-style: none;
@@ -64,7 +65,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (width < breakpoints.$sm) {
+@media (width < breakpoints.$md) {
   .mae-palette-comparison {
     grid-template-columns: minmax(0, 1fr);
   }
