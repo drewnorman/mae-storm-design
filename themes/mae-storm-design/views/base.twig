@@ -3,6 +3,7 @@
 <head>
   <meta charset="{{ site.charset|e }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if layout == 'case' %}<meta name="format-detection" content="telephone=no">{% endif %}
   {{ function('wp_head') }}
 </head>
 <body class="{{ body_class|e }}">
