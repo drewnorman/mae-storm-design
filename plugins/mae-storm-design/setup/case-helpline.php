@@ -21,7 +21,7 @@ $body .= self::design(
     . self::paragraph('A new logo gave the National Teen Dating Abuse Helpline its own recognizable identity while aligning with the visual language of Love is Respect. Consistent typography, color relationships, and graphic elements created a clear connection between the two brands, allowing the helpline to feel distinct without appearing separate from the larger organization.'))
   . self::design('layout', ['variant' => 'stack', 'gap' => 'roomy'], self::design(
     'layout',
-    ['keepColumns' => true],
+    ['keepColumns' => true, 'className' => 'mae-parent-logos'],
     self::design('media', ['slot' => 'logo', 'displayWidth' => 'small'])
     . self::design('media', ['slot' => 'logo', 'displayWidth' => 'small']),
   )
