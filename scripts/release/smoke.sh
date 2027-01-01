@@ -149,6 +149,7 @@ grep -oE 'class="mae-case-link" href="[^"]+"' "$test_dir/cases" | cut -d '"' -f 
 diff -u "$test_dir/expected-links" "$test_dir/card-links"
 curl -fsS "$site_url/case-studies/ndvh-conference/" -o "$test_dir/conference"
 grep -Fq 'Bringing the Identity to Life' "$test_dir/conference"
+grep -Fq '2026 National Conference on Domestic Violence' "$test_dir/conference"
 curl -fsS "$site_url/case-studies/teen-dating-abuse-helpline-campaign/" -o "$test_dir/helpline"
 grep -Fq 'Original palette' "$test_dir/helpline"
 grep -Fq 'New palette' "$test_dir/helpline"
