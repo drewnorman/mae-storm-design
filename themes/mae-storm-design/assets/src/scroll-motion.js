@@ -70,7 +70,7 @@ export function initScrollMotion(main) {
 
   const pending = new Set();
   for (const element of main.querySelectorAll(content)) {
-    if (!element.closest('form, details, .mae-hero__art, .mae-carousel') && !element.parentElement.closest(content)) pending.add(element);
+    if (!element.closest('form, details, .mae-hero__art, .mae-carousel, .mae-cards--numbered') && !element.parentElement.closest(content)) pending.add(element);
   }
 
   let entrances;

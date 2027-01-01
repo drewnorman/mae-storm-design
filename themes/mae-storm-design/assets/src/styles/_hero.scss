@@ -170,6 +170,8 @@
   font-size: functions.linear-clamp(1.9rem, 2.8125rem, 427px, 1400px);
 }
 
+$hero-row-padding: functions.linear-clamp(3.25rem, 7rem, 743px, 1600px);
+
 .mae-hero-row {
   display: grid;
   grid-template-columns: [full-start] var(--edge-space)
@@ -178,7 +180,7 @@
     [details-start] minmax(0, var(--details-width, 3fr))
     [content-end] var(--edge-space) [full-end];
   row-gap: var(--space);
-  padding-block: functions.linear-clamp(3.25rem, 7rem, 743px, 1600px) var(--space);
+  padding-block: $hero-row-padding var(--space);
 }
 
 .mae-hero-row > .mae-hero {
@@ -258,13 +260,9 @@
     min-height: 0;
   }
 
-  // Center the whole ring near the headline so its transparent upper edge extends into the menu.
   .mae-hero--home::before {
-    --ring-height: #{functions.linear-clamp(34rem, 42rem, 591px, 730px)};
-
-    inset: calc(3.75rem - var(--ring-height) / 2) -8% auto;
-    height: var(--ring-height);
-    background: radial-gradient(ellipse 86% 70% at center, var(--amber-ring));
+    inset-block: -8rem;
+    background: radial-gradient(circle clamp(20rem, 85vw, 27rem) at 50% 44%, var(--amber-ring));
   }
 }
 
@@ -308,6 +306,11 @@
 }
 
 @media (width < breakpoints.$md) {
+  // Fade out the ring before it reaches the logo or the open menu.
+  .mae-page--about {
+    mask-image: linear-gradient(transparent, #000 $hero-row-padding);
+  }
+
   .mae-hero--about::before {
     top: 30%;
   }

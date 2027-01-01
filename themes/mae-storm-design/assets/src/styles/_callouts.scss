@@ -46,6 +46,12 @@
   color: #fff;
 }
 
+@media (width < breakpoints.$md) {
+  .mae-callout--light::before {
+    background: radial-gradient(circle farthest-corner at 50% calc(50% + var(--glow-shift, 0px)), #fff 35%, #ffe0a4 70%, #fffdf8);
+  }
+}
+
 @media (width >= breakpoints.$md) {
   .mae-callout--light .wp-block-button__link {
     min-width: functions.linear-clamp(15rem, 26.3125rem, 821px, 1439px);
