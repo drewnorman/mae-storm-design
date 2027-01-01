@@ -177,6 +177,24 @@ adapter for host systemd commands.
    Comparison block, select the imported Original and New palette images.
    Setup preserves editor changes.
 
+   For existing sites with the portfolio artwork assigned, preview the one-time
+   update from the reviewed checkout after deploying the new theme and plugin.
+   It checks the conference title and headline, Lil’s fundraising email label,
+   the Helpline parent logos, and the privacy contact before saving anything.
+
+   ```sh
+   sudo podman exec -i --user www-data mae-storm-design wp eval-file - < scripts/production/update-portfolio.php
+   ```
+
+   Review the preview and any warnings about custom text. To save the matching
+   edits, repeat the command with `apply` after the dash.
+
+   ```sh
+   sudo podman exec -i --user www-data mae-storm-design wp eval-file - apply < scripts/production/update-portfolio.php
+   ```
+
+   Repeat the preview to confirm there are no pending changes.
+
    Start the first Design backup with
    `sudo systemctl start --no-block mae-storm-design-backup.service`. Check both origins
    during the backup and under concurrent requests. On the VM, use a small
