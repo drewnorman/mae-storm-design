@@ -1,6 +1,40 @@
 @use 'breakpoints.generated' as breakpoints;
 @use 'functions';
 
+@mixin icon-hover {
+  &:focus-visible {
+    opacity: .75;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: .75;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    transition: opacity .18s ease-out;
+  }
+}
+
+@mixin glow($target: '') {
+  @media (hover: hover) {
+    &:hover:not(:disabled, :focus-visible)#{$target} {
+      box-shadow: var(--button-glow, 0 .2rem 1.25rem #ff752eb3);
+    }
+  }
+
+  &:active:not(:disabled, :focus-visible)#{$target} {
+    box-shadow: var(--button-glow, 0 .1rem .625rem #ff752e99);
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    &#{$target} {
+      transition: box-shadow .18s ease-out;
+    }
+  }
+}
+
 @mixin design {
   display: inline-flex;
   align-items: center;
@@ -16,25 +50,8 @@
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
-  transition: none;
 
-  &:focus-visible:not(:disabled) {
-    filter: drop-shadow(3px 3px 0 var(--button-edge, #c57b4d));
-  }
-
-  @media (hover: hover) {
-    &:hover:not(:disabled) {
-      filter: drop-shadow(3px 3px 0 var(--button-edge, #c57b4d));
-    }
-  }
-
-  &:active:not(:disabled) {
-    filter: drop-shadow(1px 1px 0 var(--button-edge, #c57b4d));
-  }
-
-  @media screen and (prefers-reduced-motion: no-preference) {
-    transition: filter .18s ease-out;
-  }
+  @include glow;
 }
 
 .mae-button, .wp-block-button__link, :is(.mae-nav-cta, .design-nav-cta) > a {
@@ -45,25 +62,11 @@
   border-color: currentcolor;
   background: transparent;
   color: #fff;
-
-  // A drop shadow would also trace the letters on a transparent button.
-  filter: none;
-  transition-property: box-shadow;
-
-  @media (hover: hover) {
-    &:hover:not(:focus-visible) {
-      box-shadow: 3px 3px 0 var(--button-edge, #c57b4d);
-    }
-  }
-
-  &:active:not(:focus-visible) {
-    box-shadow: 1px 1px 0 var(--button-edge, #c57b4d);
-  }
 }
 
 :is(.mae-services, .design-services) > .wp-block-buttons .wp-block-button__link,
 .wp-block-button.is-style-arrow .wp-block-button__link {
-  --button-edge: transparent;
+  --button-glow: none;
 
   display: inline-flex;
   align-items: center;
@@ -85,10 +88,11 @@
 
   &:is(:hover, :focus-visible) {
     color: var(--arrow-accent, var(--accent));
+    text-shadow: 0 0 1rem #ff752e99;
   }
 
   @media screen and (prefers-reduced-motion: no-preference) {
-    transition: color .2s ease;
+    transition: color .2s ease, text-shadow .2s ease;
 
     &::after {
       transition: transform .3s cubic-bezier(.22, .75, .25, 1);
