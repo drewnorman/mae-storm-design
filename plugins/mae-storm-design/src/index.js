@@ -86,7 +86,7 @@ function MediaPreview({ attributes, set }) {
   return <>
     {src && <figure className={previewClasses('media', attributes)} style={{ '--media-position': `${focalPoint.x * 100}% ${focalPoint.y * 100}%` }}>
       {attributes.expandable
-        ? <div className="mae-expand"><img src={src} alt={image.alt_text || ''} /><span>View full image</span></div>
+        ? <div className="mae-expand"><img src={src} alt={image.alt_text || ''} /><span>{attributes.expandLabel.trim() || 'View full image'}</span></div>
         : <img src={src} alt={image.alt_text || ''} />}
     </figure>}
     {src && crop && <InspectorControls><PanelBody title="Crop focal point">
@@ -172,6 +172,7 @@ function EditBlock({ slug, title, attributes, setAttributes }) {
       {Object.entries(options[slug]).map(([key, choices]) => <Choices key={key} label={optionLabels[key] || key[0].toUpperCase() + key.slice(1)} value={attributes[key]} choices={choices} onChange={set(key)} />)}
       {slug === 'layout' && attributes.variant === 'equal' && <ToggleControl label="Carousel navigation" help="Use Media blocks for slides. Shows two at a time, one on mobile." checked={attributes.carousel} onChange={set('carousel')} />}
       {slug === 'media' && <ToggleControl label="Expandable preview" help="Open tall artwork in a full-size viewer." checked={attributes.expandable} onChange={set('expandable')} />}
+      {slug === 'media' && attributes.expandable && <TextControl label="Preview button text" placeholder="View full image" value={attributes.expandLabel} onChange={set('expandLabel')} />}
       {slug === 'layout' && !attributes.carousel && !['stack', 'logos'].includes(attributes.variant) && <ToggleControl label="Keep columns on narrow screens" checked={attributes.keepColumns} onChange={set('keepColumns')} />}
       {slug === 'media' && <ToggleControl label="Extend image past its content edges" checked={attributes.outset} onChange={set('outset')} />}
     </PanelBody></InspectorControls>;

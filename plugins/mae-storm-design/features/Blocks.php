@@ -47,6 +47,7 @@ final class Blocks implements Feature
       'callout' => ['Callout', ['variant' => $string('light')]],
       'media' => ['Media', [
         'mediaId' => $id, 'slot' => $string('full'), 'displayWidth' => $string(), 'crop' => $string(), 'outset' => $toggle, 'expandable' => $toggle,
+        'expandLabel' => $string(),
         'focalPoint' => ['type' => 'object', 'default' => ['x' => .5, 'y' => .5]],
       ]],
       'palette-comparison' => ['Palette Comparison', [
@@ -116,8 +117,9 @@ final class Blocks implements Feature
         if ($inner !== '' && $attrs['expandable']) {
           $class .= ' mae-media--expandable';
           $url = wp_get_attachment_url($attrs['mediaId']);
+          $label = trim($attrs['expandLabel']);
           $inner = '<a class="mae-expand" href="' . esc_url($url) . '">' . $inner
-            . '<span>' . esc_html__('View full image', 'mae-storm-design') . '</span></a>';
+            . '<span>' . esc_html($label !== '' ? $label : __('View full image', 'mae-storm-design')) . '</span></a>';
         }
         $class .= self::modifier($class, $attrs['slot'], ['logo']);
         $class .= self::modifier('mae-media-width', $attrs['displayWidth'], ['small', 'medium', 'large']);

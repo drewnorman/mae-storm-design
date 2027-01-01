@@ -33,7 +33,7 @@ $body .= self::design(
     . self::design('media', ['mediaId' => $art('i-donated-to-lils-legacy-challenge-social-graphic'), 'slot' => 'half'])
     . self::design('media', ['mediaId' => $art('lils-legacy-challenge-thank-you-envelope'), 'slot' => 'half']),
   )
-  . self::design('media', ['mediaId' => $art('lils-legacy-challenge-fundraising-email'), 'slot' => 'half', 'expandable' => true]),
+  . self::design('media', ['mediaId' => $art('lils-legacy-challenge-fundraising-email'), 'slot' => 'half', 'expandable' => true, 'expandLabel' => 'View full email']),
 );
 $id = $this->post(
   Content::CASE_STUDY,

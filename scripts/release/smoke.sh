@@ -101,6 +101,7 @@ grep -Fq 'Unforgettable Experiences' "$test_dir/home"
         $slides = $gallery["innerBlocks"];
         if ($slug === "lils-legacy-challenge") {
             if (empty($slides[1]["attrs"]["expandable"])) WP_CLI::error("Missing email viewer.");
+            if (($slides[1]["attrs"]["expandLabel"] ?? "") !== "View full email") WP_CLI::error("Unexpected email preview label.");
         } elseif (empty($gallery["attrs"]["carousel"]) || count($slides) !== 2) {
             WP_CLI::error("Expected a separate two-photo carousel on " . $slug);
         }
